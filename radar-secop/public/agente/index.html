@@ -94,6 +94,8 @@ button,select,input,textarea{font:inherit;color:inherit}
 .tag{display:inline-block;font-size:.76rem;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--rule);color:var(--ink-2);background:var(--paper)}
 .tag.ok{border-color:var(--moriche);color:var(--moriche);background:var(--moriche-soft)}
 .tag.rup{border-color:var(--ink-3)}
+.tag.linea{border-color:transparent;background:var(--moriche-soft);color:var(--moriche)}
+.tag.sondeo{border-color:#E8C77A;background:#FFF4DB;color:#8A5A00}
 .op h3{font:600 1rem/1.4 var(--text);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .op .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:5px 16px;margin-top:9px;font-size:.88rem}
 .op .meta dt{color:var(--ink-3);font-size:.76rem}
@@ -204,6 +206,9 @@ details.panel summary{cursor:pointer;font-weight:700;font-family:var(--display)}
         <option value="todo">Todas las oportunidades</option>
         <option value="nuevos">Solo las nuevas</option>
         <option value="si">Solo las que encajan</option>
+        <option value="habittat">Solo Habittat</option>
+        <option value="inverpro">Solo INVERPRO</option>
+        <option value="sondeo">Solo sondeos de mercado</option>
       </select>
       <button class="btn small" id="csv" type="button">Descargar CSV</button>
     </span>
@@ -246,7 +251,7 @@ details.panel summary{cursor:pointer;font-weight:700;font-family:var(--display)}
     <div style="font-size:.93rem;color:var(--ink-2)">
       <p>Cada día el agente descarga de <a href="https://www.datos.gov.co/d/p6dx-8zbt" target="_blank" rel="noopener">datos.gov.co</a> todos los procesos abiertos en SECOP II de los departamentos que elijas, y descarta los que no cumplen tus filtros de valor, plazo o modalidad.</p>
       <p>A los que quedan les da un puntaje según las palabras que coinciden con tus líneas de trabajo, si el clasificador UNSPSC está en tu RUP, si el valor está en tu rango habitual, si exige RUP y qué tan cerca está el cierre. Marca como <b>nuevas</b> las que no había visto antes.</p>
-      <p>Por último, envía los mejores candidatos nuevos a Claude, que da un veredicto corto sobre si encajan con la experiencia de la empresa. Ese veredicto es una opinión automática, no una decisión: abre siempre el proceso en SECOP antes de invertir tiempo.</p>
+      <p>Además del perfil, el agente aplica siempre las líneas de negocio de Habittat (ambiental: cumplimiento, siembra, restauración, ganadería regenerativa, circularidad, clima, fauna, agua y sostenibilidad) y de INVERPRO (obras civiles, agua, suministros, consultoría socioambiental e IA), y descarta los contratos directos y de prestación de servicios con personas naturales. Por último, envía los mejores candidatos nuevos a Claude, que da un veredicto corto sobre si encajan y con cuál de las dos empresas. Ese veredicto es una opinión automática, no una decisión: abre siempre el proceso en SECOP antes de invertir tiempo.</p>
       <p>Para preparar la oferta de un proceso, descarga sus documentos de SECOP y cárgalos en <a href="/preparar/">Preparar oferta</a>.</p>
     </div>
   </details>
@@ -324,7 +329,7 @@ details.panel summary{cursor:pointer;font-weight:700;font-family:var(--display)}
     const cuando = new Date(I.generado).toLocaleString('es-CO', { timeZone: 'America/Bogota', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
     setEstado(`Última revisión: ${cuando}`, 'ok');
     const dptos = (I.departamentos || []).join(', ') || 'todo el país';
-    $('#resumen').innerHTML = `<p>El agente revisó <b>${fmtN(I.revisados)} procesos abiertos</b> en ${esc(dptos)} y encontró <b>${fmtN(I.candidatos)} que encajan</b> con tu perfil, por ${esc(money(I.valorTotal))}. <b>${fmtN(I.nuevos)}</b> ${I.nuevos === 1 ? 'es nueva' : 'son nuevas'} desde la última revisión.</p>`
+    $('#resumen').innerHTML = `<p>El agente revisó <b>${fmtN(I.revisados)} procesos abiertos</b> en ${esc(dptos)} y encontró <b>${fmtN(I.candidatos)} que encajan</b> con tu perfil${I.porEmpresa ? ` (Habittat ${fmtN(I.porEmpresa.Habittat)}, INVERPRO ${fmtN(I.porEmpresa.INVERPRO)})` : ''}, por ${esc(money(I.valorTotal))}. <b>${fmtN(I.nuevos)}</b> ${I.nuevos === 1 ? 'es nueva' : 'son nuevas'} desde la última revisión.</p>`
       + (I.notaIA ? `<p style="font-size:.88rem;color:var(--ink-2);margin-top:8px">Veredictos con IA: ${esc(I.notaIA)}.</p>` : '');
     $('#kpis').innerHTML = `
       <div><dt>Procesos revisados</dt><dd>${fmtN(I.revisados)}</dd></div>
@@ -338,7 +343,15 @@ details.panel summary{cursor:pointer;font-weight:700;font-family:var(--display)}
     const P = (S.informe && S.informe.procesos) || [];
     if (S.ver === 'nuevos') return P.filter(p => p.nuevo);
     if (S.ver === 'si') return P.filter(p => (p.veredicto || '').startsWith('Sí'));
+    if (S.ver === 'habittat') return P.filter(p => (p.empresas || []).includes('Habittat'));
+    if (S.ver === 'inverpro') return P.filter(p => (p.empresas || []).includes('INVERPRO'));
+    if (S.ver === 'sondeo') return P.filter(p => p.sondeo);
     return P;
+  }
+
+  function nombreLinea(id) {
+    const l = ((S.informe && S.informe.lineas) || []).find(x => x.id === id);
+    return l ? `${l.empresa} · ${l.nombre}` : id;
   }
 
   function tarjeta(p) {
@@ -351,8 +364,9 @@ details.panel summary{cursor:pointer;font-weight:700;font-family:var(--display)}
         <span class="dl ${urg ? 'urg' : ''}">${esc(dl)}</span>
         ${p.nuevo ? '<span class="nuevo">Nueva</span>' : ''}
         <span class="tag">${esc(p.modalidad)}</span>
-        ${p.rup ? '<span class="tag rup">Requiere RUP</span>' : '<span class="tag ok">Sin RUP</span>'}
+        ${p.sondeo ? '<span class="tag sondeo">Sondeo de mercado</span>' : (p.rup ? '<span class="tag rup">Requiere RUP</span>' : '<span class="tag ok">Sin RUP</span>')}
       </div>
+      ${(p.lineas || []).length ? `<div class="op-top" style="margin-top:6px">${p.lineas.map(id => `<span class="tag linea">${esc(nombreLinea(id))}</span>`).join(' ')}</div>` : ''}
       <h3>${esc(p.objeto || 'Sin objeto publicado')}</h3>
       <dl class="meta">
         <div><dt>Entidad</dt><dd>${esc(p.entidad)}${p.mun ? ` · ${esc(p.mun)}, ${esc(p.dpto)}` : ''}</dd></div>
@@ -429,8 +443,8 @@ details.panel summary{cursor:pointer;font-weight:700;font-family:var(--display)}
     const a = filtrados();
     if (!a.length) { toast('No hay oportunidades para descargar'); return; }
     const q = s => '"' + String(s ?? '').replace(/"/g, '""').replace(/\s+/g, ' ') + '"';
-    const cab = ['nueva', 'dias_cierre', 'fecha_cierre', 'entidad', 'departamento', 'municipio', 'objeto', 'presupuesto', 'modalidad', 'requiere_rup', 'plazo', 'unspsc', 'veredicto', 'motivos', 'enlace'];
-    const filas = a.map(p => [p.nuevo ? 'Sí' : 'No', p.dl, p.cierre, p.entidad, p.dpto, p.mun, p.objeto, Math.round(p.valor), p.modalidad, p.rup ? 'Sí' : 'No', p.dur, p.unspsc, p.veredicto || '', (p.razones || []).join('; '), p.url].map(q).join(';'));
+    const cab = ['nueva', 'dias_cierre', 'fecha_cierre', 'entidad', 'departamento', 'municipio', 'objeto', 'presupuesto', 'modalidad', 'requiere_rup', 'plazo', 'unspsc', 'veredicto', 'lineas', 'motivos', 'enlace'];
+    const filas = a.map(p => [p.nuevo ? 'Sí' : 'No', p.dl, p.cierre, p.entidad, p.dpto, p.mun, p.objeto, Math.round(p.valor), p.modalidad, p.rup ? 'Sí' : 'No', p.dur, p.unspsc, p.veredicto || '', (p.lineas || []).map(nombreLinea).join(' | '), (p.razones || []).join('; '), p.url].map(q).join(';'));
     const blob = new Blob(['\ufeff' + cab.join(';') + '\n' + filas.join('\n')], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob), link = document.createElement('a');
     link.href = url; link.download = `agente-oportunidades-${(S.informe && S.informe.fecha) || ''}.csv`;

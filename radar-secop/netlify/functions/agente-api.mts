@@ -1,6 +1,7 @@
 import type { Context, Config } from "@netlify/functions";
 import { PERFIL_BASE, leerPerfil, almacen } from "./lib/perfil.mts";
-import { leerDestinos, DESTINOS_BASE, chatsDelBot, enviarTelegram, enviarCorreo, textoTelegram, htmlCorreo, type Destinos } from "./lib/avisos.mts";
+import { leerDestinos, DESTINOS_BASE, chatsDelBot, enviarTelegram, enviarCorreo, textoTelegram, htmlCorreo, correoDelInforme, type Destinos } from "./lib/avisos.mts";
+import { normalizarDepartamentos } from "./lib/perfil.mts";
 
 // Lectura del informe, edición del perfil y ejecución bajo demanda.
 
@@ -29,6 +30,14 @@ export default async (req: Request, context: Context) => {
   const autorizado = claveOk(req);
   const protegido = !!Netlify.env.get("AGENTE_CLAVE");
 
+  // Correo del último informe, listo para enviar (lo usa el aviso diario por Gmail).
+  if (req.method === "GET" && new URL(req.url).searchParams.get("formato") === "correo") {
+    const informe: any = await store.get("informe", { type: "json" }).catch(() => null);
+    if (!informe) return json({ hay: false, error: "sin informe" }, 404);
+    const sitio = (Netlify.env.get("URL") || "https://radar-secop.netlify.app").replace(/\/+$/, "");
+    return json({ fecha: informe.fecha, generado: informe.generado, ...correoDelInforme(informe, sitio) });
+  }
+
   if (req.method === "GET") {
     const [informe, perfil, error, destinos] = await Promise.all([
       store.get("informe", { type: "json" }).catch(() => null),
@@ -54,8 +63,11 @@ export default async (req: Request, context: Context) => {
   if (cuerpo?.accion === "perfil") {
     const p: any = { ...PERFIL_BASE };
     for (const k of LISTAS) {
-      if (Array.isArray(cuerpo.perfil?.[k])) p[k] = cuerpo.perfil[k].map((x: unknown) => String(x).slice(0, 60)).filter(Boolean).slice(0, 80);
+      if (Array.isArray(cuerpo.perfil?.[k])) p[k] = cuerpo.perfil[k].map((x: unknown) => String(x).slice(0, 80)).filter((x: string) => x.trim()).slice(0, 200);
     }
+    const dptos = normalizarDepartamentos(p.departamentos);
+    if (!dptos.length) return json({ error: "departamentos", detalle: "Ningún departamento coincide con los nombres de SECOP" }, 400);
+    p.departamentos = dptos;
     for (const k of NUMEROS) {
       const v = Number(cuerpo.perfil?.[k]);
       if (Number.isFinite(v) && v >= 0) p[k] = v;
