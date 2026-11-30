@@ -1,6 +1,6 @@
 # Radar SECOP — INVERPRO
 
-Cuatro herramientas sobre datos abiertos de contratación pública (datos.gov.co / SECOP).
+Cinco herramientas sobre datos abiertos de contratación pública (datos.gov.co / SECOP).
 Publicadas en https://radar-secop.netlify.app
 
 | Ruta | Herramienta | Qué hace |
@@ -8,6 +8,7 @@ Publicadas en https://radar-secop.netlify.app
 | `/` | **Radar SECOP** | Busca procesos abiertos y filtra oportunidades por perfil. |
 | `/veeduria/` | **Ojo al contrato** | Veeduría ciudadana: indicadores, señales de alerta y asistente de consulta. |
 | `/preparar/` | **Preparar oferta** | Lee los anexos en PDF del proceso y arma el resumen y los documentos a entregar. |
+| `/municipio/` | **Ficha del municipio** | Contratación, señales, proyectos de regalías con su avance, inversión pública y FURAG de cualquier municipio. |
 | `/agente/` | **Agente de oportunidades** | Revisa el SECOP todos los días y avisa por Telegram y correo. |
 
 ## Estructura
@@ -18,6 +19,7 @@ package.json
 public/
   index.html                         Radar SECOP
   veeduria/index.html                Ojo al contrato
+  municipio/index.html               Ficha del municipio
   preparar/index.html                Preparar oferta
   agente/index.html                  Agente de oportunidades
 netlify/edge-functions/

@@ -282,6 +282,7 @@ footer.site p{margin:0 0 8px;max-width:52em}
     <a href="#alertas" data-tab="alertas">Alertas<span class="n" id="nAlertas"></span></a>
     <a href="#entidades" data-tab="entidades">Entidades<span class="n" id="nEntidades"></span></a>
     <a href="#contratistas" data-tab="contratistas">Contratistas</a>
+    <a href="/municipio/" id="tabFicha">Ficha del municipio</a>
     <a href="#metodo" data-tab="metodo">Cómo funciona</a>
     <a href="#legal" data-tab="legal">Marco legal</a>
   </div>
@@ -600,7 +601,7 @@ footer.site p{margin:0 0 8px;max-width:52em}
     <p>Datos: Agencia Nacional de Contratación Pública, Colombia Compra Eficiente, publicados en datos.gov.co bajo licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a> y consultados en vivo desde tu navegador. Los datos los registran las propias entidades; si hay errores en la fuente, aparecerán aquí.</p>
     <p>Herramienta independiente: no es un servicio oficial de Colombia Compra Eficiente ni de ninguna entidad pública. Señala patrones para revisar; no acusa a nadie ni prueba irregularidades. Verifica siempre en SECOP antes de sacar conclusiones.</p>
     <p><a href="#acerca">Acerca de esta herramienta</a></p>
-    <p>Otras herramientas: <a href="/">Radar SECOP</a> · <a href="/preparar/">Preparar oferta</a> <span id="visitasPie" style="color:var(--ink-3)"></span></p>
+    <p>Otras herramientas: <a href="/municipio/">Ficha del municipio</a> · <a href="/">Radar SECOP</a> · <a href="/preparar/">Preparar oferta</a> <span id="visitasPie" style="color:var(--ink-3)"></span></p>
   </div>
 </footer>
 
@@ -739,6 +740,8 @@ footer.site p{margin:0 0 8px;max-width:52em}
   };
 
   // Los 32 departamentos y el Distrito Capital, tal como los escribe el SECOP.
+  // SECOP II escribe Bogotá como «Distrito Capital de Bogotá»; SECOP I e Integrado, como «Bogotá D.C.».
+  const deptoS2 = d => (d === 'Bogotá D.C.' ? 'Distrito Capital de Bogotá' : d);
   const DEPARTAMENTOS = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bolívar','Boyacá','Caldas','Caquetá','Casanare','Cauca','Cesar','Chocó','Córdoba','Cundinamarca','Guainía','Guaviare','Huila','La Guajira','Magdalena','Meta','Nariño','Norte de Santander','Putumayo','Quindío','Risaralda','San Andrés, Providencia y Santa Catalina','Santander','Sucre','Tolima','Valle del Cauca','Vaupés','Vichada'];
 
   /* =====================================================================
@@ -933,7 +936,7 @@ footer.site p{margin:0 0 8px;max-width:52em}
     const select = ['nombre_entidad','nit_entidad','ciudad','proceso_de_compra','id_contrato','estado_contrato','objeto_del_contrato','tipo_de_contrato','modalidad_de_contratacion','justificacion_modalidad_de','fecha_de_firma','fecha_de_inicio_del_contrato','fecha_de_fin_del_contrato','tipodocproveedor','documento_proveedor','codigo_proveedor','proveedor_adjudicado','valor_del_contrato','valor_pagado','dias_adicionados','urlproceso','origen_de_los_recursos','es_grupo','identificaci_n_representante_legal','orden','nombre_supervisor','n_mero_de_documento_supervisor','n_mero_de_documento_ordenador_del_gasto','nombre_ordenador_del_gasto'];
     const raw = await soda(CONFIG.DS.c2, {
       $select: select.join(','),
-      $where: `departamento=${sq(state.depto)} AND fecha_de_firma >= ${sq(T(P.a))} AND fecha_de_firma < ${sq(T(P.b))}`,
+      $where: `departamento=${sq(deptoS2(state.depto))} AND fecha_de_firma >= ${sq(T(P.a))} AND fecha_de_firma < ${sq(T(P.b))}`,
       $order: ':id',
     }, onRows);
     return raw.map(r => {
@@ -975,7 +978,7 @@ footer.site p{margin:0 0 8px;max-width:52em}
     const select = ['id_del_portafolio','id_del_proceso','modalidad_de_contratacion','proveedores_unicos_con','precio_base','valor_total_adjudicacion','fecha_de_publicacion_del','fecha_de_recepcion_de'];
     const raw = await soda(CONFIG.DS.pr, {
       $select: select.join(','),
-      $where: `departamento_entidad=${sq(state.depto)} AND adjudicado='Si' AND fecha_de_publicacion_del >= ${sq(T(addDays(P.a, -270)))} AND fecha_de_publicacion_del < ${sq(T(P.b))} AND modalidad_de_contratacion not in ('Contratación directa','Contratación régimen especial','Contratación Directa (con ofertas)')`,
+      $where: `departamento_entidad=${sq(deptoS2(state.depto))} AND adjudicado='Si' AND fecha_de_publicacion_del >= ${sq(T(addDays(P.a, -270)))} AND fecha_de_publicacion_del < ${sq(T(P.b))} AND modalidad_de_contratacion not in ('Contratación directa','Contratación régimen especial','Contratación Directa (con ofertas)')`,
       $order: ':id',
     }, onRows);
     const m = {};
@@ -1199,7 +1202,7 @@ footer.site p{margin:0 0 8px;max-width:52em}
   async function getTienda(P) {
     const rows = await soda(CONFIG.DS.tvec, {
       $select: 'identificador_de_la_orden,entidad,nit_entidad,proveedor,nit_proveedor,total,fecha,estado,agregacion,ciudad',
-      $where: `departamento=${sq(state.depto)} AND fecha >= ${sq(T(P.a))} AND fecha < ${sq(T(P.b))}`,
+      $where: `departamento=${sq(state.depto === 'Bogotá D.C.' ? 'Bogotá, D.C.' : state.depto)} AND fecha >= ${sq(T(P.a))} AND fecha < ${sq(T(P.b))}`,
       $order: ':id',
     });
     let v = 0; const prov = new Map(); const ents = new Map();
@@ -1957,6 +1960,7 @@ footer.site p{margin:0 0 8px;max-width:52em}
     const muns = new Map(); for (const e of D.ents.values()) muns.set(e.mun, (muns.get(e.mun) || 0) + 1);
     const munOpts = [...muns.keys()].sort((a, b) => a === 'Sin dato' ? 1 : b === 'Sin dato' ? -1 : a.localeCompare(b, 'es'));
     const munHtml = m => `<option value="${esc(m)}">${esc(m === 'Sin dato' ? 'Sin municipio registrado' : m)}</option>`;
+    if (state.sedeQ) { const hit = munOpts.find(m => N(m) === state.sedeQ); if (hit) { state.f.sede = hit; state.esede = hit; } state.sedeQ = ''; }
     sedeSel.innerHTML = '<option value="">Todos</option>' + munOpts.map(munHtml).join('');
     if (state.f.sede && !muns.has(state.f.sede)) state.f.sede = '';
     sedeSel.value = state.f.sede;
@@ -2855,13 +2859,20 @@ footer.site p{margin:0 0 8px;max-width:52em}
   }
   function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
   function init() {
+    try {
+      const qs = new URLSearchParams(location.search);
+      const qd = qs.get('depto'); if (qd) { const hit = DEPARTAMENTOS.find(d => N(d) === N(qd)); if (hit) state.depto = hit; }
+      const qsede = qs.get('sede'); if (qsede) state.sedeQ = N(qsede);
+    } catch (e) {}
     const dsel = $('#depto');
     dsel.innerHTML = DEPARTAMENTOS.map(d => `<option value="${esc(d)}"${d === state.depto ? ' selected' : ''}>${esc(d)}</option>`).join('');
+    const fichaLnk = () => { const a = document.getElementById('tabFicha'); if (a) a.href = '/municipio/?depto=' + encodeURIComponent(state.depto); };
+    fichaLnk();
     dsel.addEventListener('change', () => {
-      state.depto = dsel.value;
+      state.depto = dsel.value; fichaLnk();
       state.alLimit = CONFIG.PAGE_LIST;
       state.f = { tipo: '', sede: '', ent: '', min: 0, q: '', orden: 'prio' };
-      state.eq = ''; state.esede = ''; state.cq = '';
+      state.eq = ''; state.esede = ''; state.cq = ''; state.sedeQ = '';
       try { history.replaceState(null, '', '#alertas'); } catch (e) {}
       state.loadingPromise = load();
     });

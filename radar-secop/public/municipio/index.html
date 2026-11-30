@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha del municipio · Ojo al contrato</title>
+<meta name="description" content="Ficha de cualquier municipio de Colombia con datos abiertos: cuánto contrata, con quién y cómo, señales para revisar, proyectos de regalías y su avance, inversión pública y desempeño institucional.">
+<meta property="og:title" content="Ficha del municipio · Ojo al contrato">
+<meta property="og:description" content="Contratación, proyectos de regalías, inversión y desempeño de cada municipio de Colombia, consultados en vivo en datos.gov.co.">
+<meta name="theme-color" content="#15223B">
+<meta name="author" content="INVERPRO COL S.A.S.">
+<meta name="version" content="1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16C6 8 11 5 16 5s10 3 14 11c-4 8-9 11-14 11S6 24 2 16z' fill='%2315223B'/%3E%3Ccircle cx='16' cy='16' r='6.3' fill='%23FFE45C'/%3E%3Ccircle cx='16' cy='16' r='2.8' fill='%2315223B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F4F0; --sheet:#FFFFFF; --ink:#15223B; --ink-2:#48546B; --ink-3:#737E92;
+  --rule:#D9DED6; --rule-2:#E8EBE5;
+  --marker:#FFE45C; --marker-soft:#FFEF94;
+  --moriche:#1E6B53; --moriche-soft:#DCEDE5;
+  --alarm:#B42318; --alarm-soft:#FBE3DF;
+  --amber:#9A6A00;
+  --radius:10px;
+  --display:'Bricolage Grotesque', 'Public Sans', system-ui, sans-serif;
+  --text:'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0E1319; --sheet:#151C24; --ink:#E7ECF1; --ink-2:#AAB5C3; --ink-3:#7A869B;
+    --rule:#283340; --rule-2:#1E2731;
+    --marker:#E9CF3F; --marker-soft:rgba(233,207,63,.24);
+    --moriche:#5BBE98; --moriche-soft:#17322A;
+    --alarm:#F2806F; --alarm-soft:#3A201C;
+    --amber:#E1B64A;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--text);font-variant-numeric:tabular-nums}
+a{color:var(--moriche);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--marker);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Encabezado ---------- */
+.top{padding:28px 0 8px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:44px;height:44px;flex:none}
+.brand h1{font:800 clamp(2.1rem,7vw,3.4rem)/.95 var(--display);letter-spacing:-.035em;margin:0}
+.lede{margin:12px 0 0;color:var(--ink-2);max-width:40em;font-size:1.02rem}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:18px}
+.controls label{font-weight:600;font-size:.9rem;color:var(--ink-2)}
+.select{appearance:none;background:var(--sheet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23737E92' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--rule);border-radius:8px;padding:9px 34px 9px 12px;min-height:42px;max-width:100%}
+.input{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:9px 12px;min-height:42px;width:100%}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--sheet);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600;font-size:.92rem;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--ink-3)}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.small{min-height:34px;padding:5px 11px;font-size:.86rem}
+.linkbtn{background:none;border:0;padding:0;color:var(--moriche);cursor:pointer;text-decoration:underline;text-underline-offset:.18em;font-weight:600}
+
+/* ---------- Resumen en vivo ---------- */
+.summary{margin:22px 0 6px;padding:22px 0 20px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.summary p{margin:0;font-size:clamp(1.12rem,2.6vw,1.42rem);line-height:1.5;max-width:44em}
+.summary p + p{margin-top:12px;font-size:clamp(1rem,2.1vw,1.12rem);color:var(--ink-2)}
+.summary b{font-weight:700;color:var(--ink)}
+.mk{background:linear-gradient(100deg,transparent .22em,var(--marker-soft) .3em,var(--marker-soft) calc(100% - .3em),transparent calc(100% - .2em));padding:.04em .32em;margin:0 -.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:.25em .55em .3em .6em}
+.status{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:.9rem;color:var(--ink-2)}
+.status li{display:flex;gap:8px;align-items:baseline}
+.status .dot{width:9px;height:9px;border-radius:50%;background:var(--rule);flex:none;transform:translateY(1px)}
+.status .run .dot{background:var(--marker);animation:pulse 1s ease-in-out infinite alternate}
+.status .ok .dot{background:var(--moriche)}
+.status .err .dot{background:var(--alarm)}
+.status .skip .dot{background:var(--ink-3)}
+@keyframes pulse{from{opacity:.35}to{opacity:1}}
+.meta-line{font-size:.86rem;color:var(--ink-3);margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+
+/* ---------- Pestañas ---------- */
+.tabs{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule);margin-top:8px}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:13px 12px 11px;font-weight:600;color:var(--ink-2);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--moriche)}
+.tabs a .n{font-weight:500;color:var(--ink-3);font-size:.85em;margin-left:4px}
+main{padding:22px 0 60px;min-height:50vh}
+.view[hidden]{display:none}
+h2{font:700 clamp(1.45rem,3.6vw,1.9rem)/1.15 var(--display);letter-spacing:-.02em;margin:0 0 6px}
+h3{font:700 1.12rem/1.3 var(--display);letter-spacing:-.01em;margin:26px 0 10px}
+.intro{color:var(--ink-2);margin:0 0 18px;max-width:44em}
+
+/* ---------- Filtros ---------- */
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 12px}
+.filters .full{grid-column:1/-1}
+.filters label{display:block;font-size:.8rem;font-weight:600;color:var(--ink-2);margin-bottom:4px}
+.filters .select{width:100%}
+.listbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 12px;font-size:.92rem;color:var(--ink-2)}
+
+/* ---------- Tarjeta de contrato ---------- */
+.list{display:grid;gap:12px}
+.card{position:relative;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--radius);padding:16px 16px 14px 20px;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--rule)}
+.card.p3::before{background:var(--alarm)}
+.card.p2::before{background:var(--marker)}
+.card.p1::before{background:var(--ink-3)}
+.card-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:8px}
+.prio{font-size:.78rem;font-weight:700;color:var(--ink-2)}
+.card.p3 .prio{color:var(--alarm)}
+.chip{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--rule);color:var(--ink-2);background:var(--paper)}
+.chip.sancion{border-color:var(--alarm);color:var(--alarm);background:var(--alarm-soft)}
+.obj{font-weight:600;line-height:1.4;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.card.open .obj{-webkit-line-clamp:unset}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin:10px 0 0;font-size:.9rem}
+.facts div{min-width:0}
+.facts dt{color:var(--ink-3);font-size:.78rem}
+.facts dd{margin:0;overflow-wrap:anywhere}
+.facts .val{font-weight:700;font-size:1.02rem}
+.why{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed var(--rule);display:grid;gap:7px;font-size:.93rem}
+.why li{padding-left:16px;position:relative}
+.why li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ink-3)}
+.why li.sancion::before{background:var(--alarm)}
+.acts{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:.9rem;font-weight:600}
+.more{display:flex;justify-content:center;margin-top:16px}
+.empty{padding:28px 18px;border:1px dashed var(--rule);border-radius:var(--radius);color:var(--ink-2);text-align:center}
+
+/* ---------- Entidades y contratistas ---------- */
+.rows{border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:13px 2px;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit}
+.row:hover .row-name{text-decoration:underline;text-underline-offset:.18em}
+.row-name{font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.row-sub{grid-column:1/-1;font-size:.86rem;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:2px 14px}
+.row-val{font-weight:700;text-align:right;white-space:nowrap}
+.tag{font-size:.74rem;font-weight:700;padding:1px 7px;border-radius:5px;background:var(--moriche-soft);color:var(--moriche)}
+.tag.s1{background:var(--marker-soft);color:var(--ink)}
+.ficha-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start}
+.back{display:inline-block;margin-bottom:12px;font-weight:600}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden;margin:16px 0 4px}
+.kv div{background:var(--sheet);padding:12px 14px}
+.kv dt{font-size:.8rem;color:var(--ink-2)}
+.kv dd{margin:2px 0 0;font-weight:700;font-size:1.12rem}
+.note{font-size:.9rem;color:var(--ink-2);background:var(--sheet);border:1px solid var(--rule);border-left:4px solid var(--marker);border-radius:8px;padding:10px 14px;margin:14px 0}
+.bars{display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;font-size:.9rem}
+.bar-row .lbl{overflow-wrap:anywhere}
+.bar-row .num{text-align:right;color:var(--ink-2);white-space:nowrap}
+.bar{grid-column:1/-1;height:8px;background:var(--rule-2);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--moriche);border-radius:4px}
+.bar.hot i{background:var(--alarm)}
+.sanc{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.sanc li{background:var(--alarm-soft);border-radius:8px;padding:10px 12px;font-size:.92rem}
+
+/* ---------- Indicadores ---------- */
+.ind-note{font-size:.84rem;color:var(--ink-2);margin:6px 0 0;max-width:46em}
+.tblwrap{overflow-x:auto;margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+.tbl th,.tbl td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th{font-size:.78rem;color:var(--ink-2);font-weight:600}
+.months-wrap{overflow-x:auto;padding-bottom:4px}
+.months{display:flex;align-items:flex-end;gap:2px;height:140px;min-width:100%;border-bottom:1px solid var(--rule)}
+.months .m{flex:1 1 0;min-width:6px;height:100%;display:flex;align-items:flex-end;border-radius:2px 2px 0 0}
+.months .m.res{background:var(--marker-soft)}
+.months .m i{display:block;width:100%;background:var(--moriche);border-radius:3px 3px 0 0;min-height:1px}
+.months .m.pre i{background:var(--alarm)}
+.mlabels{display:flex;gap:2px;min-width:100%;font-size:.66rem;color:var(--ink-3);margin-top:3px}
+.mlabels span{flex:1 1 0;min-width:6px;text-align:left;white-space:nowrap;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+/* ---------- Metodología ---------- */
+.prose{max-width:46em}
+.prose p,.prose li{color:var(--ink)}
+.prose h3{margin-top:30px;scroll-margin-top:64px}
+.prose .def{border-left:3px solid var(--rule);padding:2px 0 2px 14px;margin:14px 0}
+.prose h4{margin:26px 0 8px;font-size:1rem;scroll-margin-top:64px}
+.cruces{font-size:.88rem;color:var(--ink-3);margin-top:10px}
+.cruces.err{color:var(--alarm,#b4341f)}
+.prose ol{padding-left:22px}
+.prose ol li{margin:8px 0}
+.tabla-marco{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}
+.tabla-marco th,.tabla-marco td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}
+.tabla-marco th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);font-weight:600;border-bottom-width:2px}
+.tabla-marco td:first-child{font-weight:600;width:24%}
+.tabla-marco td:last-child{white-space:nowrap;color:var(--ink-3);font-variant-numeric:tabular-nums;width:14%}
+.tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:640px){
+  .tabla-marco{font-size:.86rem}
+  .tabla-marco th,.tabla-marco td{padding:8px 8px}
+  .tabla-marco td:first-child{width:auto}
+  .tabla-marco{min-width:560px}
+}
+.prose .def b{display:block;font-family:var(--display);font-size:1.02rem}
+.prose ol li,.prose ul li{margin:6px 0}
+
+/* ---------- Diálogo derecho de petición ---------- */
+dialog{border:0;border-radius:14px;padding:0;width:min(680px,94vw);max-height:90vh;background:var(--sheet);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,15,25,.55)}
+.dlg{display:flex;flex-direction:column;max-height:90vh}
+.dlg header{padding:18px 20px 8px}
+.dlg header h2{font-size:1.3rem}
+.dlg header p{margin:4px 0 0;font-size:.9rem;color:var(--ink-2)}
+.dlg textarea{margin:8px 20px;min-height:320px;flex:1;border:1px solid var(--rule);border-radius:8px;padding:12px;background:var(--paper);font-size:.9rem;line-height:1.5;resize:vertical}
+.dlg footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:10px 20px 18px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;font-weight:600;font-size:.92rem;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+
+.about{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 26px;align-items:center;padding:6px 0 20px;margin-bottom:18px;border-bottom:1px solid var(--rule)}
+.about img{width:150px;height:auto;display:block}
+.about .dev{font:700 1.15rem/1.3 var(--display);color:var(--ink);margin:0 0 4px}
+.about p{margin:0 0 6px}
+.about .ver{display:inline-block;font-weight:700;font-size:.78rem;color:var(--ink);background:var(--marker-soft);border-radius:5px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+@media (max-width:560px){.about{grid-template-columns:1fr}.about img{width:132px}}
+/* ---------- Asistente ---------- */
+.fab{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:12px 18px 12px 14px;font-weight:700;font-size:.95rem;box-shadow:0 8px 24px rgba(10,15,25,.28);cursor:pointer}
+.fab svg{width:22px;height:22px}
+dialog.chat{margin:0 0 0 auto;width:min(520px,100vw);height:100dvh;max-height:100dvh;max-width:100vw;border-radius:0}
+@media (min-width:700px){dialog.chat{border-radius:14px 0 0 14px}}
+.chat-box{display:flex;flex-direction:column;height:100%}
+.chat-head{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:16px 16px 10px;border-bottom:1px solid var(--rule)}
+.chat-head h2{font-size:1.2rem;margin:0}
+.chat-head p{margin:4px 0 0;font-size:.84rem;color:var(--ink-2)}
+.chat-tools{display:flex;gap:6px;flex:none}
+.chat-log{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+.msg{max-width:94%;padding:10px 13px;border-radius:12px;font-size:.95rem;line-height:1.5;overflow-wrap:anywhere}
+.msg.user{align-self:flex-end;background:var(--ink);color:var(--paper);border-bottom-right-radius:4px;white-space:pre-wrap}
+.msg.bot{align-self:flex-start;background:var(--sheet);border:1px solid var(--rule);border-bottom-left-radius:4px}
+.msg.bot p{margin:0 0 8px}.msg.bot p:last-child{margin-bottom:0}
+.msg.bot ul,.msg.bot ol{margin:4px 0 8px;padding-left:20px}.msg.bot li{margin:3px 0}
+.msg.note{align-self:flex-start;font-size:.8rem;color:var(--ink-3);padding:0 4px;display:flex;gap:7px;align-items:center}
+.msg.note::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--marker);flex:none}
+.msg.err{align-self:stretch;max-width:100%;background:var(--alarm-soft);border-radius:8px;font-size:.9rem}
+.msg.intro{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--rule);color:var(--ink-2);font-size:.9rem}
+.chat-sug{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px 0}
+.chat-sug button{border:1px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.84rem;cursor:pointer;text-align:left}
+.chat-form{display:flex;gap:8px;align-items:flex-end;padding:10px 16px 6px}
+.chat-form textarea{flex:1;resize:none;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--sheet);min-height:46px;max-height:140px;font-size:16px;line-height:1.4}
+.chat-foot{margin:0;padding:0 16px calc(10px + env(safe-area-inset-bottom));font-size:.74rem;color:var(--ink-3)}
+.typing{display:inline-flex;gap:4px;padding:4px 0}.typing i{width:6px;height:6px;border-radius:50%;background:var(--ink-3);animation:pulse .8s infinite alternate}.typing i:nth-child(2){animation-delay:.25s}.typing i:nth-child(3){animation-delay:.5s}
+footer.site{border-top:1px solid var(--rule);padding:22px 0 40px;font-size:.86rem;color:var(--ink-2)}
+footer.site p{margin:0 0 8px;max-width:52em}
+
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .card{padding:14px 14px 12px 17px}
+  .row-val{font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+.prueba{border:1px solid var(--alarm,#b4341f);border-left-width:4px;border-radius:6px;padding:12px 14px;margin:18px 0 6px;background:var(--alarm-soft,rgba(180,52,31,.07))}
+.prueba p{margin:0 0 7px}
+.prueba p:last-child{margin-bottom:0}
+.prueba b{color:var(--alarm,#b4341f)}
+
+</style>
+
+<style>
+/* Propios de la ficha del municipio */
+.summary.wrap{margin-left:auto;margin-right:auto}
+section.blk{margin:34px 0 0;scroll-margin-top:60px}
+section.blk > h2{font:700 clamp(1.35rem,3.4vw,1.7rem)/1.15 var(--display);letter-spacing:-.02em;margin:0 0 6px}
+section.blk h3{font-size:1rem;margin:22px 0 8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 28px}
+.sig{display:grid;gap:10px}
+.sig .card .obj{-webkit-line-clamp:unset}
+.sig .estado{font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.sig .p3 .estado{background:var(--alarm-soft);color:var(--alarm)}
+.sig .p1 .estado{background:var(--moriche-soft);color:var(--moriche)}
+.sig .p0 .estado{background:var(--rule-2);color:var(--ink-3)}
+.sig .card.p0::before{background:var(--rule)}
+.sig .card.p1::before{background:var(--moriche)}
+.sig .dato{margin:6px 0 0;font-size:.95rem}
+.sig .que{margin:8px 0 0;font-size:.88rem;color:var(--ink-2)}
+.avance{display:grid;gap:3px;min-width:140px}
+.avance .bar{height:7px}
+.avance .bar.fis i{background:var(--moriche)}
+.avance .bar.fin i{background:var(--amber)}
+.avance small{color:var(--ink-3);font-size:.74rem}
+.pj{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--radius);padding:14px 16px;display:grid;gap:8px}
+.pj + .pj{margin-top:10px}
+.pj .pj-top{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.pj .pj-name{font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.pj .pj-meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.86rem;color:var(--ink-2)}
+.pj details summary{cursor:pointer;font-weight:600;color:var(--moriche);font-size:.9rem}
+.pj .tbl td{white-space:normal}
+.pj .tbl td.n{white-space:nowrap}
+.flag{font-size:.74rem;font-weight:700;padding:1px 8px;border-radius:5px;background:var(--alarm-soft);color:var(--alarm)}
+.ctx{font-size:.74rem;font-weight:700;padding:1px 8px;border-radius:5px;background:var(--rule-2);color:var(--ink-2)}
+.tbl td.wrap-txt{white-space:normal;text-align:left;min-width:220px}
+.tbl .sub{display:block;color:var(--ink-3);font-size:.76rem}
+.q{font-weight:700}
+.q.q1,.q.q2{color:var(--alarm)}
+.q.q4,.q.q5{color:var(--moriche)}
+.cuenta{color:var(--ink-3);font-size:.86rem;margin:6px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.92rem;margin-top:12px}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <div class="brand">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24C9 12 16 7 24 7s15 5 21 17c-6 12-13 17-21 17S9 36 3 24z" fill="var(--ink)"/><circle cx="24" cy="24" r="9.5" fill="var(--marker)"/><circle cx="24" cy="24" r="4.2" fill="var(--ink)"/></svg>
+    <h1>Ficha del municipio</h1>
+  </div>
+  <p class="lede">Cuánto contrata un municipio, con quién y cómo; qué proyectos de regalías tiene en marcha y cómo avanzan; cuánta inversión pública le llega y cómo califica su propia gestión. Todo con datos abiertos oficiales consultados en vivo. Es parte de <a href="/veeduria/">Ojo al contrato</a>.</p>
+  <div class="controls">
+    <label for="depto">Departamento</label>
+    <select id="depto" class="select"></select>
+    <label for="mun">Municipio</label>
+    <select id="mun" class="select"></select>
+    <label for="periodo">Periodo</label>
+    <select id="periodo" class="select"></select>
+  </div>
+</header>
+
+<section class="wrap summary" aria-live="polite">
+  <div id="resumen"><p>Elige un municipio.</p></div>
+  <ul class="status" id="estado"></ul>
+  <div class="meta-line" id="metaLine"></div>
+  <nav class="toc" aria-label="Secciones de la ficha">
+    <a href="#senales">Señales para revisar</a>
+    <a href="#contratacion">Contratación</a>
+    <a href="#proyectos">Proyectos de regalías</a>
+    <a href="#inversion">Inversión pública</a>
+    <a href="#desempeno">Desempeño institucional</a>
+    <a href="#metodo">Cómo se calcula</a>
+  </nav>
+</section>
+
+<main class="wrap">
+  <section class="blk" id="senales" aria-labelledby="t-senales">
+    <h2 id="t-senales">Señales para revisar</h2>
+    <p class="intro">Indicadores del municipio en su conjunto. Una señal no prueba una irregularidad: indica dónde vale la pena pedir documentos y hacer preguntas. Para ver contrato por contrato, abre los <a id="lnkAlertas" href="/veeduria/">contratos con señales en Ojo al contrato</a>.</p>
+    <div class="sig" id="sigList"><div class="empty">Cargando…</div></div>
+  </section>
+
+  <section class="blk" id="contratacion" aria-labelledby="t-contr">
+    <h2 id="t-contr">Contratación</h2>
+    <p class="intro">Contratos firmados en el periodo por las entidades con sede en el municipio (alcaldía, concejo, personería, institutos, empresas de servicios, hospitales y, en las capitales, también la gobernación y las entidades departamentales). Suma SECOP II y SECOP I.</p>
+    <dl class="kv" id="kvContr"></dl>
+    <h3>Valor firmado por mes</h3>
+    <div class="months-wrap"><div class="months" id="meses"></div><div class="mlabels" id="mesesLbl"></div></div>
+    <div class="legend"><span><i style="background:var(--moriche)"></i>Valor de los contratos firmados en el mes</span><span><i style="background:var(--alarm)"></i>Mes previo a la Ley de Garantías (enero de 2026)</span></div>
+    <div class="grid2">
+      <div>
+        <h3>Cómo se contrata</h3>
+        <div class="tblwrap"><table class="tbl" id="tMod"><thead><tr><th>Modalidad</th><th>Contratos</th><th>Valor</th><th>Del valor</th><th>Depto.</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div>
+        <h3>Quién contrata</h3>
+        <div class="tblwrap"><table class="tbl" id="tEnt"><thead><tr><th>Entidad</th><th>Contratos</th><th>Valor</th></tr></thead><tbody></tbody></table></div>
+        <p class="cuenta" id="entCuenta"></p>
+      </div>
+    </div>
+    <h3>Contratistas con más valor</h3>
+    <div class="tblwrap"><table class="tbl" id="tProv"><thead><tr><th>Contratista</th><th>Contratos</th><th>Valor</th><th>Del total</th></tr></thead><tbody></tbody></table></div>
+    <p class="cuenta" id="provCuenta"></p>
+  </section>
+
+  <section class="blk" id="proyectos" aria-labelledby="t-proy">
+    <h2 id="t-proy">Proyectos de regalías: lo aprobado frente a lo ejecutado</h2>
+    <p class="intro">Proyectos financiados con el Sistema General de Regalías que aprobó el municipio o que ejecuta la alcaldía, con su avance físico y financiero y los contratos que el DNP asocia a cada uno. Se muestran los que siguen en ejecución.</p>
+    <dl class="kv" id="kvProy"></dl>
+    <div class="filters" style="margin-top:14px">
+      <div><label for="fProy">Mostrar</label><select id="fProy" class="select">
+        <option value="todos">Todos los proyectos en ejecución</option>
+        <option value="senal">Solo los que tienen alguna señal</option>
+      </select></div>
+      <div><label for="oProy">Ordenar por</label><select id="oProy" class="select">
+        <option value="valor">Valor del proyecto</option>
+        <option value="brecha">Diferencia entre lo pagado y lo construido</option>
+        <option value="fisico">Menor avance físico</option>
+      </select></div>
+    </div>
+    <div id="proyList"><div class="empty">Cargando…</div></div>
+    <div class="more" id="proyMore"></div>
+  </section>
+
+  <section class="blk" id="inversion" aria-labelledby="t-inv">
+    <h2 id="t-inv">Inversión pública en el municipio</h2>
+    <p class="intro">Recursos de proyectos de inversión de todas las fuentes (Nación, sistema general de participaciones, regalías y recursos propios) que el DNP asigna al municipio en Mapa Inversiones, y qué parte se comprometió, se obligó y se pagó.</p>
+    <div class="tblwrap"><table class="tbl" id="tInv"><thead><tr><th>Vigencia</th><th>Proyectos</th><th>Presupuesto vigente</th><th>Comprometido</th><th>Obligado</th><th>Pagado</th><th>Pagado del vigente</th></tr></thead><tbody></tbody></table></div>
+    <h3 id="tSecTit">En qué sectores</h3>
+    <div class="bars" id="secBars"></div>
+  </section>
+
+  <section class="blk" id="desempeno" aria-labelledby="t-des">
+    <h2 id="t-des">Desempeño institucional de la alcaldía</h2>
+    <p class="intro">Resultados del Formulario Único de Reporte de Avances de la Gestión (FURAG) de la Función Pública en las políticas más ligadas a la contratación y al control. Es una autoevaluación que la entidad reporta. El quintil compara con entidades parecidas: 1 es el 20 % más bajo y 5 el 20 % más alto.</p>
+    <p class="cuenta" id="furagEnt"></p>
+    <div class="tblwrap"><table class="tbl" id="tFurag"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="blk prose" id="metodo" aria-labelledby="t-met">
+    <h2 id="t-met">Cómo se calcula</h2>
+    <p>La página consulta en vivo, desde tu navegador, los conjuntos de datos abiertos oficiales de <a href="https://www.datos.gov.co" target="_blank" rel="noopener">datos.gov.co</a>. No guarda ni modifica datos.</p>
+    <ul>
+      <li><b>Contratación:</b> SECOP II, contratos electrónicos (<code>jbjy-vk9h</code>), y SECOP I tomado del SECOP Integrado (<code>rpmr-utcd</code>), de Colombia Compra Eficiente. El municipio es la <b>sede de la entidad</b>, no el lugar donde se ejecuta el contrato. Se descartan valores imposibles (5 billones de pesos o más) y los contratos repetidos de SECOP I.</li>
+      <li><b>Proyectos de regalías:</b> Proyectos SGR (<code>mzgh-shtp</code>), datos básicos de proyectos (<code>cf9k-55fw</code>) y contratos asociados a proyectos (<code>uwns-mbwd</code>), del DNP (Mapa Inversiones). El avance físico y el financiero los reporta la entidad ejecutora.</li>
+      <li><b>Inversión pública:</b> ejecución de proyectos por DIVIPOLA (<code>u3qu-swda</code>), del DNP.</li>
+      <li><b>Desempeño institucional:</b> FURAG (<code>daed-z4fw</code>), de la Función Pública. El nombre de la alcaldía se busca por el nombre del municipio; la ficha muestra cuál encontró.</li>
+    </ul>
+    <h3>Señales del municipio</h3>
+    <ul>
+      <li><b>Contratación sin competencia:</b> la contratación directa y el régimen especial suman 60 % o más del valor y superan en 15 puntos o más al promedio del departamento.</li>
+      <li><b>Concentración:</b> un solo contratista recibe 25 % o más del valor (no se cuentan los bancos, que aparecen por créditos).</li>
+      <li><b>Administración delegada:</b> 10 % o más del valor va a asociaciones de municipios, fondos mixtos o contratos para administrar recursos. Es legal, pero la obra la contrata un tercero con reglas menos exigentes.</li>
+      <li><b>Pico antes de la Ley de Garantías:</b> en los 15 días antes del 31 de enero de 2026, cuando se suspendió la contratación directa por las elecciones, se firmaron el doble o más de contratos directos que en las mismas fechas de 2025. Enero siempre tiene muchos contratos de prestación de servicios; por eso se compara con el mismo periodo del año anterior.</li>
+      <li><b>Proyectos de regalías:</b> pagado al menos 20 puntos por encima del avance físico; más de un año después del horizonte previsto y sin terminar; en ejecución sin contratos publicados.</li>
+      <li><b>Compras y transparencia:</b> la alcaldía queda por debajo del promedio de entidades similares en el FURAG en compras y contratación o en transparencia.</li>
+    </ul>
+    <p>Los umbrales son criterios de revisión, no reglas legales. Una señal es una razón para preguntar, no una conclusión. Lee el <a href="/veeduria/#legal">marco legal y uso de la información</a> de Ojo al contrato, que también aplica a esta ficha.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="prueba">
+      <p><b>Versión de prueba.</b> La información proviene de datos abiertos oficiales que pueden contener errores de digitación, registros duplicados, campos vacíos o publicaciones tardías. <b>Verifica siempre en el SECOP, en Mapa Inversiones y en los registros oficiales antes de tomar una decisión o de publicar una conclusión.</b></p>
+      <p>Los resultados son indicios para revisar, no hallazgos ni imputaciones. No declaran responsabilidad de nadie y no sustituyen la actuación de los organismos de control. Rige la presunción de inocencia del artículo 29 de la Constitución.</p>
+      <p>INVERPRO COL S.A.S. no garantiza la exactitud, completitud ni actualidad de la información y no asume responsabilidad por decisiones, publicaciones, denuncias ni daños derivados del uso de esta herramienta. Comentarios y correcciones: <a href="mailto:gerencia.inverpro@gmail.com">gerencia.inverpro@gmail.com</a>.</p>
+    </div>
+    <p>Desarrollado por INVERPRO. Otras herramientas: <a href="/veeduria/">Ojo al contrato</a> · <a href="/">Radar SECOP</a> · <a href="/preparar/">Preparar oferta</a> <span id="visitasPie" style="color:var(--ink-3)"></span></p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  const DS = {
+    c2: 'https://www.datos.gov.co/resource/jbjy-vk9h.json',
+    int: 'https://www.datos.gov.co/resource/rpmr-utcd.json',
+    sgr: 'https://www.datos.gov.co/resource/mzgh-shtp.json',
+    bas: 'https://www.datos.gov.co/resource/cf9k-55fw.json',
+    pc: 'https://www.datos.gov.co/resource/uwns-mbwd.json',
+    inv: 'https://www.datos.gov.co/resource/u3qu-swda.json',
+    furag: 'https://www.datos.gov.co/resource/daed-z4fw.json',
+  };
+  const VALOR_MAX = 5e12;
+  const CACHE_H = 6, CACHE_VER = 'm1';
+  const GARANTIAS = { ini: '2026-01-17', fin: '2026-02-01', base_a: '2025-01-17', base_b: '2025-02-01' };
+  const DIVI = {"Amazonas":{"c":"91","m":[["91263","El Encanto"],["91405","La Chorrera"],["91407","La Pedrera"],["91430","La Victoria"],["91001","Leticia"],["91460","Miriti - Parana"],["91530","Puerto Alegría"],["91536","Puerto Arica"],["91540","Puerto Nariño"],["91669","Puerto Santander"],["91798","Tarapaca"]]},"Antioquia":{"c":"05","m":[["05002","Abejorral"],["05004","Abriaquí"],["05021","Alejandría"],["05030","Amagá"],["05031","Amalfi"],["05034","Andes"],["05036","Angelópolis"],["05038","Angostura"],["05040","Anorí"],["05044","Anzá"],["05045","Apartadó"],["05051","Arboletes"],["05055","Argelia"],["05059","Armenia"],["05079","Barbosa"],["05088","Bello"],["05086","Belmira"],["05091","Betania"],["05093","Betulia"],["05107","Briceño"],["05113","Buriticá"],["05120","Cáceres"],["05125","Caicedo"],["05129","Caldas"],["05134","Campamento"],["05138","Cañasgordas"],["05142","Caracolí"],["05145","Caramanta"],["05147","Carepa"],["05150","Carolina"],["05154","Caucasia"],["05172","Chigorodó"],["05190","Cisneros"],["05101","Ciudad Bolívar"],["05197","Cocorná"],["05206","Concepción"],["05209","Concordia"],["05212","Copacabana"],["05234","Dabeiba"],["05237","Donmatías"],["05240","Ebéjico"],["05250","El Bagre"],["05148","El Carmen de Viboral"],["05697","El Santuario"],["05264","Entrerríos"],["05266","Envigado"],["05282","Fredonia"],["05284","Frontino"],["05306","Giraldo"],["05308","Girardota"],["05310","Gómez Plata"],["05313","Granada"],["05315","Guadalupe"],["05318","Guarne"],["05321","Guatapé"],["05347","Heliconia"],["05353","Hispania"],["05360","Itagüí"],["05361","Ituango"],["05364","Jardín"],["05368","Jericó"],["05376","La Ceja"],["05380","La Estrella"],["05390","La Pintada"],["05400","La Unión"],["05411","Liborina"],["05425","Maceo"],["05440","Marinilla"],["05001","Medellín"],["05467","Montebello"],["05475","Murindó"],["05480","Mutatá"],["05483","Nariño"],["05495","Nechí"],["05490","Necoclí"],["05501","Olaya"],["05541","Peñol"],["05543","Peque"],["05576","Pueblorrico"],["05579","Puerto Berrío"],["05585","Puerto Nare"],["05591","Puerto Triunfo"],["05604","Remedios"],["05607","Retiro"],["05615","Rionegro"],["05628","Sabanalarga"],["05631","Sabaneta"],["05642","Salgar"],["05647","San Andrés de Cuerquía"],["05649","San Carlos"],["05652","San Francisco"],["05656","San Jerónimo"],["05658","San José de La Montaña"],["05659","San Juan de Urabá"],["05660","San Luis"],["05664","San Pedro de los Milagros"],["05665","San Pedro de Urabá"],["05667","San Rafael"],["05670","San Roque"],["05674","San Vicente Ferrer"],["05679","Santa Bárbara"],["05042","Santa Fé de Antioquia"],["05686","Santa Rosa de Osos"],["05690","Santo Domingo"],["05736","Segovia"],["05756","Sonsón"],["05761","Sopetrán"],["05789","Támesis"],["05790","Tarazá"],["05792","Tarso"],["05809","Titiribí"],["05819","Toledo"],["05837","Turbo"],["05842","Uramita"],["05847","Urrao"],["05854","Valdivia"],["05856","Valparaíso"],["05858","Vegachí"],["05861","Venecia"],["05873","Vigía del Fuerte"],["05885","Yalí"],["05887","Yarumal"],["05890","Yolombó"],["05893","Yondó"],["05895","Zaragoza"]]},"Arauca":{"c":"81","m":[["81001","Arauca"],["81065","Arauquita"],["81220","Cravo Norte"],["81300","Fortul"],["81591","Puerto Rondón"],["81736","Saravena"],["81794","Tame"]]},"Atlántico":{"c":"08","m":[["08078","Baranoa"],["08001","Barranquilla"],["08137","Campo de La Cruz"],["08141","Candelaria"],["08296","Galapa"],["08372","Juan de Acosta"],["08421","Luruaco"],["08433","Malambo"],["08436","Manatí"],["08520","Palmar de Varela"],["08549","Piojó"],["08558","Polonuevo"],["08560","Ponedera"],["08573","Puerto Colombia"],["08606","Repelón"],["08634","Sabanagrande"],["08638","Sabanalarga"],["08675","Santa Lucía"],["08685","Santo Tomás"],["08758","Soledad"],["08770","Suan"],["08832","Tubará"],["08849","Usiacurí"]]},"Bogotá D.C.":{"c":"11","m":[["11001","Bogotá, D.C."]]},"Bolívar":{"c":"13","m":[["13006","Achí"],["13030","Altos del Rosario"],["13042","Arenal"],["13052","Arjona"],["13062","Arroyohondo"],["13074","Barranco de Loba"],["13140","Calamar"],["13160","Cantagallo"],["13001","Cartagena de Indias"],["13188","Cicuco"],["13222","Clemencia"],["13212","Córdoba"],["13244","El Carmen de Bolívar"],["13248","El Guamo"],["13268","El Peñón"],["13300","Hatillo de Loba"],["13430","Magangué"],["13433","Mahates"],["13440","Margarita"],["13442","María La Baja"],["13458","Montecristo"],["13473","Morales"],["13490","Norosí"],["13549","Pinillos"],["13580","Regidor"],["13600","Río Viejo"],["13620","San Cristóbal"],["13647","San Estanislao"],["13650","San Fernando"],["13654","San Jacinto"],["13655","San Jacinto del Cauca"],["13657","San Juan Nepomuceno"],["13667","San Martín de Loba"],["13670","San Pablo"],["13673","Santa Catalina"],["13468","Santa Cruz de Mompox"],["13683","Santa Rosa"],["13688","Santa Rosa del Sur"],["13744","Simití"],["13760","Soplaviento"],["13780","Talaigua Nuevo"],["13810","Tiquisio"],["13836","Turbaco"],["13838","Turbaná"],["13873","Villanueva"],["13894","Zambrano"]]},"Boyacá":{"c":"15","m":[["15022","Almeida"],["15047","Aquitania"],["15051","Arcabuco"],["15087","Belén"],["15090","Berbeo"],["15092","Betéitiva"],["15097","Boavita"],["15104","Boyacá"],["15106","Briceño"],["15109","Buenavista"],["15114","Busbanzá"],["15131","Caldas"],["15135","Campohermoso"],["15162","Cerinza"],["15172","Chinavita"],["15176","Chiquinquirá"],["15232","Chíquiza"],["15180","Chiscas"],["15183","Chita"],["15185","Chitaraque"],["15187","Chivatá"],["15236","Chivor"],["15189","Ciénega"],["15204","Cómbita"],["15212","Coper"],["15215","Corrales"],["15218","Covarachía"],["15223","Cubará"],["15224","Cucaita"],["15226","Cuítiva"],["15238","Duitama"],["15244","El Cocuy"],["15248","El Espino"],["15272","Firavitoba"],["15276","Floresta"],["15293","Gachantivá"],["15296","Gámeza"],["15299","Garagoa"],["15317","Guacamayas"],["15322","Guateque"],["15325","Guayatá"],["15332","Güicán de la Sierra"],["15362","Iza"],["15367","Jenesano"],["15368","Jericó"],["15380","La Capilla"],["15403","La Uvita"],["15401","La Victoria"],["15377","Labranzagrande"],["15425","Macanal"],["15442","Maripí"],["15455","Miraflores"],["15464","Mongua"],["15466","Monguí"],["15469","Moniquirá"],["15476","Motavita"],["15480","Muzo"],["15491","Nobsa"],["15494","Nuevo Colón"],["15500","Oicatá"],["15507","Otanche"],["15511","Pachavita"],["15514","Páez"],["15516","Paipa"],["15518","Pajarito"],["15522","Panqueba"],["15531","Pauna"],["15533","Paya"],["15537","Paz de Río"],["15542","Pesca"],["15550","Pisba"],["15572","Puerto Boyacá"],["15580","Quípama"],["15599","Ramiriquí"],["15600","Ráquira"],["15621","Rondón"],["15632","Saboyá"],["15638","Sáchica"],["15646","Samacá"],["15660","San Eduardo"],["15664","San José de Pare"],["15667","San Luis de Gaceno"],["15673","San Mateo"],["15676","San Miguel de Sema"],["15681","San Pablo de Borbur"],["15690","Santa María"],["15693","Santa Rosa de Viterbo"],["15696","Santa Sofía"],["15686","Santana"],["15720","Sativanorte"],["15723","Sativasur"],["15740","Siachoque"],["15753","Soatá"],["15757","Socha"],["15755","Socotá"],["15759","Sogamoso"],["15761","Somondoco"],["15762","Sora"],["15764","Soracá"],["15763","Sotaquirá"],["15774","Susacón"],["15776","Sutamarchán"],["15778","Sutatenza"],["15790","Tasco"],["15798","Tenza"],["15804","Tibaná"],["15806","Tibasosa"],["15808","Tinjacá"],["15810","Tipacoque"],["15814","Toca"],["15816","Togüí"],["15820","Tópaga"],["15822","Tota"],["15001","Tunja"],["15832","Tununguá"],["15835","Turmequé"],["15837","Tuta"],["15839","Tutazá"],["15842","Úmbita"],["15861","Ventaquemada"],["15407","Villa de Leyva"],["15879","Viracachá"],["15897","Zetaquira"]]},"Caldas":{"c":"17","m":[["17013","Aguadas"],["17042","Anserma"],["17050","Aranzazu"],["17088","Belalcázar"],["17174","Chinchiná"],["17272","Filadelfia"],["17380","La Dorada"],["17388","La Merced"],["17001","Manizales"],["17433","Manzanares"],["17442","Marmato"],["17444","Marquetalia"],["17446","Marulanda"],["17486","Neira"],["17495","Norcasia"],["17513","Pácora"],["17524","Palestina"],["17541","Pensilvania"],["17614","Riosucio"],["17616","Risaralda"],["17653","Salamina"],["17662","Samaná"],["17665","San José"],["17777","Supía"],["17867","Victoria"],["17873","Villamaría"],["17877","Viterbo"]]},"Caquetá":{"c":"18","m":[["18029","Albania"],["18094","Belén de Los Andaquíes"],["18150","Cartagena del Chairá"],["18205","Curillo"],["18247","El Doncello"],["18256","El Paujíl"],["18001","Florencia"],["18410","La Montañita"],["18460","Milán"],["18479","Morelia"],["18592","Puerto Rico"],["18610","San José del Fragua"],["18753","San Vicente del Caguán"],["18756","Solano"],["18785","Solita"],["18860","Valparaíso"]]},"Casanare":{"c":"85","m":[["85010","Aguazul"],["85015","Chámeza"],["85125","Hato Corozal"],["85136","La Salina"],["85139","Maní"],["85162","Monterrey"],["85225","Nunchía"],["85230","Orocué"],["85250","Paz de Ariporo"],["85263","Pore"],["85279","Recetor"],["85300","Sabanalarga"],["85315","Sácama"],["85325","San Luis de Palenque"],["85400","Támara"],["85410","Tauramena"],["85430","Trinidad"],["85440","Villanueva"],["85001","Yopal"]]},"Cauca":{"c":"19","m":[["19022","Almaguer"],["19050","Argelia"],["19075","Balboa"],["19100","Bolívar"],["19110","Buenos Aires"],["19130","Cajibío"],["19137","Caldono"],["19142","Caloto"],["19212","Corinto"],["19256","El Tambo"],["19290","Florencia"],["19300","Guachené"],["19318","Guapi"],["19355","Inzá"],["19364","Jambaló"],["19392","La Sierra"],["19397","La Vega"],["19418","López de Micay"],["19450","Mercaderes"],["19455","Miranda"],["19473","Morales"],["19513","Padilla"],["19517","Páez"],["19532","Patía"],["19533","Piamonte"],["19548","Piendamó - Tunía"],["19001","Popayán"],["19573","Puerto Tejada"],["19585","Puracé"],["19622","Rosas"],["19693","San Sebastián"],["19701","Santa Rosa"],["19698","Santander de Quilichao"],["19743","Silvia"],["19760","Sotará Paispamba"],["19780","Suárez"],["19785","Sucre"],["19807","Timbío"],["19809","Timbiquí"],["19821","Toribío"],["19824","Totoró"],["19845","Villa Rica"]]},"Cesar":{"c":"20","m":[["20011","Aguachica"],["20013","Agustín Codazzi"],["20032","Astrea"],["20045","Becerril"],["20060","Bosconia"],["20175","Chimichagua"],["20178","Chiriguaná"],["20228","Curumaní"],["20238","El Copey"],["20250","El Paso"],["20295","Gamarra"],["20310","González"],["20383","La Gloria"],["20400","La Jagua de Ibirico"],["20621","La Paz"],["20443","Manaure Balcón del Cesar"],["20517","Pailitas"],["20550","Pelaya"],["20570","Pueblo Bello"],["20614","Río de Oro"],["20710","San Alberto"],["20750","San Diego"],["20770","San Martín"],["20787","Tamalameque"],["20001","Valledupar"]]},"Chocó":{"c":"27","m":[["27006","Acandí"],["27025","Alto Baudó"],["27050","Atrato"],["27073","Bagadó"],["27075","Bahía Solano"],["27077","Bajo Baudó"],["27099","Bojayá"],["27150","Carmen del Darién"],["27160","Cértegui"],["27205","Condoto"],["27135","El Cantón del San Pablo"],["27245","El Carmen de Atrato"],["27250","El Litoral del San Juan"],["27361","Istmina"],["27372","Juradó"],["27413","Lloró"],["27425","Medio Atrato"],["27430","Medio Baudó"],["27450","Medio San Juan"],["27491","Nóvita"],["27493","Nuevo Belén de Bajirá"],["27495","Nuquí"],["27001","Quibdó"],["27580","Río Iró"],["27600","Río Quito"],["27615","Riosucio"],["27660","San José del Palmar"],["27745","Sipí"],["27787","Tadó"],["27800","Unguía"],["27810","Unión Panamericana"]]},"Córdoba":{"c":"23","m":[["23068","Ayapel"],["23079","Buenavista"],["23090","Canalete"],["23162","Cereté"],["23168","Chimá"],["23182","Chinú"],["23189","Ciénaga de Oro"],["23300","Cotorra"],["23350","La Apartada"],["23417","Lorica"],["23419","Los Córdobas"],["23464","Momil"],["23500","Moñitos"],["23466","Montelíbano"],["23001","Montería"],["23555","Planeta Rica"],["23570","Pueblo Nuevo"],["23574","Puerto Escondido"],["23580","Puerto Libertador"],["23586","Purísima de la Concepción"],["23660","Sahagún"],["23670","San Andrés de Sotavento"],["23672","San Antero"],["23675","San Bernardo del Viento"],["23678","San Carlos"],["23682","San José de Uré"],["23686","San Pelayo"],["23807","Tierralta"],["23815","Tuchín"],["23855","Valencia"]]},"Cundinamarca":{"c":"25","m":[["25001","Agua de Dios"],["25019","Albán"],["25035","Anapoima"],["25040","Anolaima"],["25599","Apulo"],["25053","Arbeláez"],["25086","Beltrán"],["25095","Bituima"],["25099","Bojacá"],["25120","Cabrera"],["25123","Cachipay"],["25126","Cajicá"],["25148","Caparrapí"],["25151","Cáqueza"],["25154","Carmen de Carupa"],["25168","Chaguaní"],["25175","Chía"],["25178","Chipaque"],["25181","Choachí"],["25183","Chocontá"],["25200","Cogua"],["25214","Cota"],["25224","Cucunubá"],["25245","El Colegio"],["25258","El Peñón"],["25260","El Rosal"],["25269","Facatativá"],["25279","Fómeque"],["25281","Fosca"],["25286","Funza"],["25288","Fúquene"],["25290","Fusagasugá"],["25293","Gachalá"],["25295","Gachancipá"],["25297","Gachetá"],["25299","Gama"],["25307","Girardot"],["25312","Granada"],["25317","Guachetá"],["25320","Guaduas"],["25322","Guasca"],["25324","Guataquí"],["25326","Guatavita"],["25328","Guayabal de Síquima"],["25335","Guayabetal"],["25339","Gutiérrez"],["25368","Jerusalén"],["25372","Junín"],["25377","La Calera"],["25386","La Mesa"],["25394","La Palma"],["25398","La Peña"],["25402","La Vega"],["25407","Lenguazaque"],["25426","Machetá"],["25430","Madrid"],["25436","Manta"],["25438","Medina"],["25473","Mosquera"],["25483","Nariño"],["25486","Nemocón"],["25488","Nilo"],["25489","Nimaima"],["25491","Nocaima"],["25513","Pacho"],["25518","Paime"],["25524","Pandi"],["25530","Paratebueno"],["25535","Pasca"],["25572","Puerto Salgar"],["25580","Pulí"],["25592","Quebradanegra"],["25594","Quetame"],["25596","Quipile"],["25612","Ricaurte"],["25645","San Antonio del Tequendama"],["25649","San Bernardo"],["25653","San Cayetano"],["25658","San Francisco"],["25662","San Juan de Rioseco"],["25718","Sasaima"],["25736","Sesquilé"],["25740","Sibaté"],["25743","Silvania"],["25745","Simijaca"],["25754","Soacha"],["25758","Sopó"],["25769","Subachoque"],["25772","Suesca"],["25777","Supatá"],["25779","Susa"],["25781","Sutatausa"],["25785","Tabio"],["25793","Tausa"],["25797","Tena"],["25799","Tenjo"],["25805","Tibacuy"],["25807","Tibirita"],["25815","Tocaima"],["25817","Tocancipá"],["25823","Topaipí"],["25839","Ubalá"],["25841","Ubaque"],["25845","Une"],["25851","Útica"],["25506","Venecia"],["25862","Vergara"],["25867","Vianí"],["25843","Villa de San Diego de Ubaté"],["25871","Villagómez"],["25873","Villapinzón"],["25875","Villeta"],["25878","Viotá"],["25885","Yacopí"],["25898","Zipacón"],["25899","Zipaquirá"]]},"Guainía":{"c":"94","m":[["94343","Barrancominas"],["94886","Cacahual"],["94001","Inírida"],["94885","La Guadalupe"],["94663","Mapiripana"],["94888","Morichal"],["94887","Pana Pana"],["94884","Puerto Colombia"],["94883","San Felipe"]]},"Guaviare":{"c":"95","m":[["95015","Calamar"],["95025","El Retorno"],["95200","Miraflores"],["95001","San José del Guaviare"]]},"Huila":{"c":"41","m":[["41006","Acevedo"],["41013","Agrado"],["41016","Aipe"],["41020","Algeciras"],["41026","Altamira"],["41078","Baraya"],["41132","Campoalegre"],["41206","Colombia"],["41244","Elías"],["41298","Garzón"],["41306","Gigante"],["41319","Guadalupe"],["41349","Hobo"],["41357","Íquira"],["41359","Isnos"],["41378","La Argentina"],["41396","La Plata"],["41483","Nátaga"],["41001","Neiva"],["41503","Oporapa"],["41518","Paicol"],["41524","Palermo"],["41530","Palestina"],["41548","Pital"],["41551","Pitalito"],["41615","Rivera"],["41660","Saladoblanco"],["41668","San Agustín"],["41676","Santa María"],["41770","Suaza"],["41791","Tarqui"],["41799","Tello"],["41801","Teruel"],["41797","Tesalia"],["41807","Timaná"],["41872","Villavieja"],["41885","Yaguará"]]},"La Guajira":{"c":"44","m":[["44035","Albania"],["44078","Barrancas"],["44090","Dibulla"],["44098","Distracción"],["44110","El Molino"],["44279","Fonseca"],["44378","Hatonuevo"],["44420","La Jagua del Pilar"],["44430","Maicao"],["44560","Manaure"],["44001","Riohacha"],["44650","San Juan del Cesar"],["44847","Uribia"],["44855","Urumita"],["44874","Villanueva"]]},"Magdalena":{"c":"47","m":[["47030","Algarrobo"],["47053","Aracataca"],["47058","Ariguaní"],["47161","Cerro de San Antonio"],["47170","Chivolo"],["47189","Ciénaga"],["47205","Concordia"],["47245","El Banco"],["47258","El Piñón"],["47268","El Retén"],["47288","Fundación"],["47318","Guamal"],["47460","Nueva Granada"],["47541","Pedraza"],["47545","Pijiño del Carmen"],["47551","Pivijay"],["47555","Plato"],["47570","Puebloviejo"],["47605","Remolino"],["47660","Sabanas de San Ángel"],["47675","Salamina"],["47692","San Sebastián de Buenavista"],["47703","San Zenón"],["47707","Santa Ana"],["47720","Santa Bárbara de Pinto"],["47001","Santa Marta"],["47745","Sitionuevo"],["47798","Tenerife"],["47960","Zapayán"],["47980","Zona Bananera"]]},"Meta":{"c":"50","m":[["50006","Acacías"],["50110","Barranca de Upía"],["50124","Cabuyaro"],["50150","Castilla la Nueva"],["50223","Cubarral"],["50226","Cumaral"],["50245","El Calvario"],["50251","El Castillo"],["50270","El Dorado"],["50287","Fuente de Oro"],["50313","Granada"],["50318","Guamal"],["50350","La Macarena"],["50400","Lejanías"],["50325","Mapiripán"],["50330","Mesetas"],["50450","Puerto Concordia"],["50568","Puerto Gaitán"],["50577","Puerto Lleras"],["50573","Puerto López"],["50590","Puerto Rico"],["50606","Restrepo"],["50680","San Carlos de Guaroa"],["50683","San Juan de Arama"],["50686","San Juanito"],["50689","San Martín"],["50370","Uribe"],["50001","Villavicencio"],["50711","Vistahermosa"]]},"Nariño":{"c":"52","m":[["52019","Albán"],["52022","Aldana"],["52036","Ancuya"],["52051","Arboleda"],["52079","Barbacoas"],["52083","Belén"],["52110","Buesaco"],["52240","Chachagüí"],["52203","Colón"],["52207","Consacá"],["52210","Contadero"],["52215","Córdoba"],["52224","Cuaspud Carlosama"],["52227","Cumbal"],["52233","Cumbitara"],["52250","El Charco"],["52254","El Peñol"],["52256","El Rosario"],["52258","El Tablón de Gómez"],["52260","El Tambo"],["52520","Francisco Pizarro"],["52287","Funes"],["52317","Guachucal"],["52320","Guaitarilla"],["52323","Gualmatán"],["52352","Iles"],["52354","Imués"],["52356","Ipiales"],["52378","La Cruz"],["52381","La Florida"],["52385","La Llanada"],["52390","La Tola"],["52399","La Unión"],["52405","Leiva"],["52411","Linares"],["52418","Los Andes"],["52427","Magüí"],["52435","Mallama"],["52473","Mosquera"],["52480","Nariño"],["52490","Olaya Herrera"],["52506","Ospina"],["52001","Pasto"],["52540","Policarpa"],["52560","Potosí"],["52565","Providencia"],["52573","Puerres"],["52585","Pupiales"],["52612","Ricaurte"],["52621","Roberto Payán"],["52678","Samaniego"],["52835","San Andrés de Tumaco"],["52685","San Bernardo"],["52687","San Lorenzo"],["52693","San Pablo"],["52694","San Pedro de Cartago"],["52683","Sandoná"],["52696","Santa Bárbara"],["52699","Santacruz"],["52720","Sapuyes"],["52786","Taminango"],["52788","Tangua"],["52838","Túquerres"],["52885","Yacuanquer"]]},"Norte de Santander":{"c":"54","m":[["54003","Ábrego"],["54051","Arboledas"],["54099","Bochalema"],["54109","Bucarasica"],["54128","Cáchira"],["54125","Cácota"],["54172","Chinácota"],["54174","Chitagá"],["54206","Convención"],["54223","Cucutilla"],["54239","Durania"],["54245","El Carmen"],["54250","El Tarra"],["54261","El Zulia"],["54313","Gramalote"],["54344","Hacarí"],["54347","Herrán"],["54385","La Esperanza"],["54398","La Playa"],["54377","Labateca"],["54405","Los Patios"],["54418","Lourdes"],["54480","Mutiscua"],["54498","Ocaña"],["54518","Pamplona"],["54520","Pamplonita"],["54553","Puerto Santander"],["54599","Ragonvalia"],["54660","Salazar"],["54670","San Calixto"],["54673","San Cayetano"],["54001","San José de Cúcuta"],["54680","Santiago"],["54720","Sardinata"],["54743","Silos"],["54800","Teorama"],["54810","Tibú"],["54820","Toledo"],["54871","Villa Caro"],["54874","Villa del Rosario"]]},"Putumayo":{"c":"86","m":[["86219","Colón"],["86001","Mocoa"],["86320","Orito"],["86568","Puerto Asís"],["86569","Puerto Caicedo"],["86571","Puerto Guzmán"],["86573","Puerto Leguízamo"],["86755","San Francisco"],["86757","San Miguel"],["86760","Santiago"],["86749","Sibundoy"],["86865","Valle del Guamuez"],["86885","Villagarzón"]]},"Quindío":{"c":"63","m":[["63001","Armenia"],["63111","Buenavista"],["63130","Calarcá"],["63190","Circasia"],["63212","Córdoba"],["63272","Filandia"],["63302","Génova"],["63401","La Tebaida"],["63470","Montenegro"],["63548","Pijao"],["63594","Quimbaya"],["63690","Salento"]]},"Risaralda":{"c":"66","m":[["66045","Apía"],["66075","Balboa"],["66088","Belén de Umbría"],["66170","Dosquebradas"],["66318","Guática"],["66383","La Celia"],["66400","La Virginia"],["66440","Marsella"],["66456","Mistrató"],["66001","Pereira"],["66572","Pueblo Rico"],["66594","Quinchía"],["66682","Santa Rosa de Cabal"],["66687","Santuario"]]},"San Andrés, Providencia y Santa Catalina":{"c":"88","m":[["88564","Providencia"],["88001","San Andrés"]]},"Santander":{"c":"68","m":[["68013","Aguada"],["68020","Albania"],["68051","Aratoca"],["68077","Barbosa"],["68079","Barichara"],["68081","Barrancabermeja"],["68092","Betulia"],["68101","Bolívar"],["68001","Bucaramanga"],["68121","Cabrera"],["68132","California"],["68147","Capitanejo"],["68152","Carcasí"],["68160","Cepitá"],["68162","Cerrito"],["68167","Charalá"],["68169","Charta"],["68176","Chima"],["68179","Chipatá"],["68190","Cimitarra"],["68207","Concepción"],["68209","Confines"],["68211","Contratación"],["68217","Coromoro"],["68229","Curití"],["68235","El Carmen de Chucurí"],["68245","El Guacamayo"],["68250","El Peñón"],["68255","El Playón"],["68264","Encino"],["68266","Enciso"],["68271","Florián"],["68276","Floridablanca"],["68296","Galán"],["68298","Gámbita"],["68307","Girón"],["68318","Guaca"],["68320","Guadalupe"],["68322","Guapotá"],["68324","Guavatá"],["68327","Güepsa"],["68344","Hato"],["68368","Jesús María"],["68370","Jordán"],["68377","La Belleza"],["68397","La Paz"],["68385","Landázuri"],["68406","Lebrija"],["68418","Los Santos"],["68425","Macaravita"],["68432","Málaga"],["68444","Matanza"],["68464","Mogotes"],["68468","Molagavita"],["68498","Ocamonte"],["68500","Oiba"],["68502","Onzaga"],["68522","Palmar"],["68524","Palmas del Socorro"],["68533","Páramo"],["68547","Piedecuesta"],["68549","Pinchote"],["68572","Puente Nacional"],["68573","Puerto Parra"],["68575","Puerto Wilches"],["68615","Rionegro"],["68655","Sabana de Torres"],["68669","San Andrés"],["68673","San Benito"],["68679","San Gil"],["68682","San Joaquín"],["68684","San José de Miranda"],["68686","San Miguel"],["68689","San Vicente de Chucurí"],["68705","Santa Bárbara"],["68720","Santa Helena del Opón"],["68745","Simacota"],["68755","Socorro"],["68770","Suaita"],["68773","Sucre"],["68780","Suratá"],["68820","Tona"],["68855","Valle de San José"],["68861","Vélez"],["68867","Vetas"],["68872","Villanueva"],["68895","Zapatoca"]]},"Sucre":{"c":"70","m":[["70110","Buenavista"],["70124","Caimito"],["70230","Chalán"],["70204","Colosó"],["70215","Corozal"],["70221","Coveñas"],["70233","El Roble"],["70235","Galeras"],["70265","Guaranda"],["70400","La Unión"],["70418","Los Palmitos"],["70429","Majagual"],["70473","Morroa"],["70508","Ovejas"],["70523","Palmito"],["70670","Sampués"],["70678","San Benito Abad"],["70823","San José de Toluviejo"],["70702","San Juan de Betulia"],["70742","San Luis de Sincé"],["70708","San Marcos"],["70713","San Onofre"],["70717","San Pedro"],["70820","Santiago de Tolú"],["70001","Sincelejo"],["70771","Sucre"]]},"Tolima":{"c":"73","m":[["73024","Alpujarra"],["73026","Alvarado"],["73030","Ambalema"],["73043","Anzoátegui"],["73055","Armero"],["73067","Ataco"],["73124","Cajamarca"],["73148","Carmen de Apicalá"],["73152","Casabianca"],["73168","Chaparral"],["73200","Coello"],["73217","Coyaima"],["73226","Cunday"],["73236","Dolores"],["73268","Espinal"],["73270","Falan"],["73275","Flandes"],["73283","Fresno"],["73319","Guamo"],["73347","Herveo"],["73349","Honda"],["73001","Ibagué"],["73352","Icononzo"],["73408","Lérida"],["73411","Líbano"],["73449","Melgar"],["73461","Murillo"],["73483","Natagaima"],["73504","Ortega"],["73520","Palocabildo"],["73547","Piedras"],["73555","Planadas"],["73563","Prado"],["73585","Purificación"],["73616","Rioblanco"],["73622","Roncesvalles"],["73624","Rovira"],["73671","Saldaña"],["73675","San Antonio"],["73678","San Luis"],["73443","San Sebastián de Mariquita"],["73686","Santa Isabel"],["73770","Suárez"],["73854","Valle de San Juan"],["73861","Venadillo"],["73870","Villahermosa"],["73873","Villarrica"]]},"Valle del Cauca":{"c":"76","m":[["76020","Alcalá"],["76036","Andalucía"],["76041","Ansermanuevo"],["76054","Argelia"],["76100","Bolívar"],["76109","Buenaventura"],["76113","Bugalagrande"],["76122","Caicedonia"],["76126","Calima"],["76130","Candelaria"],["76147","Cartago"],["76233","Dagua"],["76243","El Águila"],["76246","El Cairo"],["76248","El Cerrito"],["76250","El Dovio"],["76275","Florida"],["76306","Ginebra"],["76318","Guacarí"],["76111","Guadalajara de Buga"],["76364","Jamundí"],["76377","La Cumbre"],["76400","La Unión"],["76403","La Victoria"],["76497","Obando"],["76520","Palmira"],["76563","Pradera"],["76606","Restrepo"],["76616","Riofrío"],["76622","Roldanillo"],["76670","San Pedro"],["76001","Santiago de Cali"],["76736","Sevilla"],["76823","Toro"],["76828","Trujillo"],["76834","Tuluá"],["76845","Ulloa"],["76863","Versalles"],["76869","Vijes"],["76890","Yotoco"],["76892","Yumbo"],["76895","Zarzal"]]},"Vaupés":{"c":"97","m":[["97161","Carurú"],["97001","Mitú"],["97511","Pacoa"],["97777","Papunaua"],["97666","Taraira"],["97889","Yavarate"]]},"Vichada":{"c":"99","m":[["99773","Cumaribo"],["99524","La Primavera"],["99001","Puerto Carreño"],["99624","Santa Rosalía"]]}};
+  const POLITICAS = [
+    ['POL05', 'Compras y contratación pública'],
+    ['POL15', 'Transparencia, acceso a la información y lucha contra la corrupción'],
+    ['POL13', 'Participación ciudadana en la gestión pública'],
+    ['POL02', 'Integridad'],
+    ['POL04', 'Gestión presupuestal y eficiencia del gasto'],
+    ['POL19', 'Control interno'],
+  ];
+
+  /* ---------- utilidades ---------- */
+  const $ = (s, r = document) => r.querySelector(s);
+  const N = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9ñ ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const U = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const sq = s => "'" + String(s).replace(/'/g, "''") + "'";
+  const num = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : 0; };
+  const fmtN = n => Math.round(n).toLocaleString('es-CO');
+  const pct = (x, d = 0) => Number.isFinite(x) ? (x * 100).toLocaleString('es-CO', { maximumFractionDigits: d, minimumFractionDigits: d }) + ' %' : '—';
+  function money(v) {
+    const a = Math.abs(v);
+    if (a >= 1e12) return '$' + (v / 1e12).toLocaleString('es-CO', { maximumFractionDigits: 2 }) + (Math.round(a / 1e10) === 100 ? ' billón' : ' billones');
+    if (a >= 1e9) return '$' + (v / 1e9).toLocaleString('es-CO', { maximumFractionDigits: 1 }) + ' mil millones';
+    if (a >= 1e6) return '$' + (v / 1e6).toLocaleString('es-CO', { maximumFractionDigits: a < 1e7 ? 1 : 0 }) + ' millones';
+    return '$' + fmtN(v);
+  }
+  const hoyISO = () => new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
+  const addDays = (iso, d) => new Date(Date.parse(iso + 'T12:00:00Z') + d * 864e5).toISOString().slice(0, 10);
+  const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const titulo = s => String(s || '').replace(/[.*?\s]+$/, '').toLowerCase().replace(/(^|[\s(\-"/])([a-záéíóúñü])/g, (m, a, b) => a + b.toUpperCase());
+
+  function periodos() {
+    const h = hoyISO(), m = addDays(h, 1);
+    return [
+      { id: 'actual', label: 'Gobierno actual (desde enero de 2024)', a: '2024-01-01', b: m },
+      { id: 'u12', label: 'Últimos 12 meses', a: addDays(h, -365), b: m },
+      { id: 'anterior', label: 'Gobierno anterior (2020 a 2023)', a: '2020-01-01', b: '2024-01-01' },
+    ];
+  }
+
+  async function getJSON(base, params, { cache = true } = {}) {
+    const url = base + '?' + new URLSearchParams(params).toString();
+    const key = 'mf:' + CACHE_VER + ':' + url;
+    if (cache) {
+      try {
+        const hit = JSON.parse(localStorage.getItem(key) || 'null');
+        if (hit && Date.now() - hit.t < CACHE_H * 3600e3) return hit.d;
+      } catch (e) {}
+    }
+    let last;
+    for (let i = 0; i < 3; i++) {
+      try {
+        const r = await fetch(url, { headers: { Accept: 'application/json' } });
+        if (r.status === 429 || r.status >= 500) throw new Error('HTTP ' + r.status);
+        const d = await r.json();
+        if (!Array.isArray(d)) throw new Error(d && d.message ? d.message : 'respuesta inesperada');
+        if (cache) {
+          try { const s = JSON.stringify({ t: Date.now(), d }); if (s.length < 700000) localStorage.setItem(key, s); } catch (e) {}
+        }
+        return d;
+      } catch (e) { last = e; await new Promise(r => setTimeout(r, 900 * (i + 1))); }
+    }
+    throw last;
+  }
+
+  /* ---------- estado ---------- */
+  const P0 = periodos();
+  const state = { depto: 'Casanare', mun: '85001', periodo: 'actual', token: 0, proyLimit: 12, proy: null };
+  const est = {};
+  function setEst(k, cls, txt) { est[k] = { cls, txt }; $('#estado').innerHTML = Object.values(est).map(e => `<li class="${e.cls}"><span class="dot"></span><span>${esc(e.txt)}</span></li>`).join(''); }
+
+  function modKey(s) {
+    const t = N(s);
+    if (t.includes('directa')) return 'directa';
+    if (t.includes('especial') || t.includes('mas de dos partes')) return 'especial';
+    if (t.includes('minima')) return 'minima';
+    if (t.includes('abreviada') || t.includes('subasta')) return 'abreviada';
+    if (t.includes('licitacion')) return 'licitacion';
+    if (t.includes('concurso') || t.includes('merito')) return 'concurso';
+    return 'otra';
+  }
+  const MOD_LABEL = { directa: 'Contratación directa', especial: 'Régimen especial', minima: 'Mínima cuantía', abreviada: 'Selección abreviada', licitacion: 'Licitación pública', concurso: 'Concurso de méritos', otra: 'Otras o sin dato' };
+  const esNatural = td => /c[eé]dula|pasaporte|persona natural|extranjer/i.test(td || '');
+  const esDelegada = (prov, obj) => /ASOCIACI.*MUNICIPI|SUPRADEPARTAMENTAL|FONDO MIXTO/.test(U(prov)) || /ADMINISTRACI.N DELEGADA|ADMINISTRACI.N DE (LOS )?RECURSOS/.test(U(obj));
+  const esBanco = n => /^BANCO\b|^BANCOLOMBIA|BBVA|DAVIVIENDA|FINDETER|^ITAU/.test(U(n));
+
+  /* ---------- nombres de municipio en SECOP ---------- */
+  const ciudadesCache = {};
+  async function ciudadesDepto(depto) {
+    if (ciudadesCache[depto]) return ciudadesCache[depto];
+    const [c2, c1] = await Promise.all([
+      getJSON(DS.c2, { $select: 'ciudad, count(*) as n', $where: `departamento=${sq(depto === 'Bogotá D.C.' ? 'Distrito Capital de Bogotá' : depto)} AND fecha_de_firma >= '2020-01-01'`, $group: 'ciudad', $limit: '3000' }).catch(() => []),
+      getJSON(DS.int, { $select: 'municipio_entidad, count(*) as n', $where: `departamento_entidad=${sq(depto)} AND origen='SECOPI' AND fecha_de_firma_del_contrato >= '2020-01-01'`, $group: 'municipio_entidad', $limit: '3000' }).catch(() => []),
+    ]);
+    return (ciudadesCache[depto] = { s2: c2.map(r => r.ciudad).filter(Boolean), s1: c1.map(r => r.municipio_entidad).filter(Boolean) });
+  }
+  function nombresIguales(divName, lista) {
+    const t = N(divName).replace(/\bd c\b/, 'dc');
+    const nn = x => N(x).replace(/\bd c\b/, 'dc');
+    let hit = lista.filter(x => nn(x) === t);
+    if (!hit.length) {
+      const cand = lista.filter(x => { const v = nn(x); return v.length >= 4 && (t.endsWith(' ' + v) || t.startsWith(v + ' ') || v.startsWith(t + ' ') || v.endsWith(' ' + t)); });
+      if (cand.length) { const best = cand.sort((a, b) => nn(b).length - nn(a).length)[0]; hit = lista.filter(x => nn(x) === nn(best)); }
+    }
+    return [...new Set(hit)];
+  }
+
+  /* ---------- carga ---------- */
+  async function cargar() {
+    const tok = ++state.token;
+    const P = periodos().find(p => p.id === state.periodo) || P0[0];
+    const dep = DIVI[state.depto]; if (!dep) return;
+    const muni = dep.m.find(m => m[0] === state.mun) || dep.m[0];
+    state.mun = muni[0];
+    const munName = muni[1];
+    syncURL();
+    const lnk = $('#lnkAlertas'); lnk.href = `/veeduria/?depto=${encodeURIComponent(state.depto)}&sede=${encodeURIComponent(munName)}#alertas`;
+    for (const k of Object.keys(est)) delete est[k];
+    $('#resumen').innerHTML = `<p>Consultando ${esc(munName)} (${esc(state.depto)}) en datos.gov.co…</p>`;
+    ['sigList', 'proyList'].forEach(id => $('#' + id).innerHTML = '<div class="empty">Cargando…</div>');
+    ['#tMod tbody', '#tEnt tbody', '#tProv tbody', '#tInv tbody', '#tFurag tbody'].forEach(s => $(s).innerHTML = '');
+    $('#kvContr').innerHTML = ''; $('#kvProy').innerHTML = ''; $('#meses').innerHTML = ''; $('#mesesLbl').innerHTML = ''; $('#secBars').innerHTML = '';
+    $('#furagEnt').textContent = ''; $('#proyMore').innerHTML = ''; $('#entCuenta').textContent = ''; $('#provCuenta').textContent = '';
+    const ok = () => tok === state.token;
+
+    const res = { P, munName };
+    const tareas = [
+      contratacion(res, ok).then(() => ok() && pintarContratacion(res)),
+      proyectos(res, ok).then(() => ok() && pintarProyectos(res)),
+      inversion(res, ok).then(() => ok() && pintarInversion(res)),
+      furag(res, ok).then(() => ok() && pintarFurag(res)),
+    ];
+    await Promise.allSettled(tareas);
+    if (!ok()) return;
+    pintarSenales(res);
+    pintarResumen(res);
+    $('#metaLine').textContent = `Consulta del ${new Date().toLocaleString('es-CO', { dateStyle: 'long', timeStyle: 'short' })} · Los datos se guardan en tu navegador hasta ${CACHE_H} horas`;
+  }
+
+  async function contratacion(res, ok) {
+    const { P, munName } = res;
+    setEst('c', 'run', 'Contratos de SECOP II y SECOP I…');
+    try {
+      const cs = await ciudadesDepto(state.depto);
+      const n2 = nombresIguales(munName, cs.s2), n1 = nombresIguales(munName, cs.s1);
+      res.nombres = { n2, n1 };
+      const D = state.depto, D2 = D === 'Bogotá D.C.' ? 'Distrito Capital de Bogotá' : D;
+      const per2 = `fecha_de_firma >= ${sq(P.a)} AND fecha_de_firma < ${sq(P.b)} AND valor_del_contrato < ${VALOR_MAX}`;
+      const W2 = n2.length ? `departamento=${sq(D2)} AND ciudad in (${n2.map(sq).join(',')}) AND ${per2}` : null;
+      const q = (params) => W2 ? getJSON(DS.c2, params) : Promise.resolve([]);
+      const garant = P.a <= GARANTIAS.base_a && P.b >= GARANTIAS.fin;
+      const W1 = n1.length ? `departamento_entidad=${sq(D)} AND origen='SECOPI' AND municipio_entidad in (${n1.map(sq).join(',')}) AND fecha_de_firma_del_contrato >= ${sq(P.a)} AND fecha_de_firma_del_contrato < ${sq(P.b)}` : null;
+      const [ent2, mod2, prov2, mes2, td2, nprov2, del2, depMod2, depMod1, rows1, gw2, gb2] = await Promise.all([
+        q({ $select: 'nombre_entidad as e, nit_entidad as nit, count(*) as n, sum(valor_del_contrato) as v', $where: W2, $group: 'nombre_entidad, nit_entidad', $order: 'v DESC', $limit: '1000' }),
+        q({ $select: 'modalidad_de_contratacion as m, count(*) as n, sum(valor_del_contrato) as v', $where: W2, $group: 'modalidad_de_contratacion', $limit: '200' }),
+        q({ $select: 'documento_proveedor as d, proveedor_adjudicado as p, count(*) as n, sum(valor_del_contrato) as v', $where: W2, $group: 'documento_proveedor, proveedor_adjudicado', $order: 'v DESC', $limit: '80' }),
+        q({ $select: 'date_trunc_ym(fecha_de_firma) as mes, count(*) as n, sum(valor_del_contrato) as v', $where: W2, $group: 'mes', $order: 'mes', $limit: '200' }),
+        q({ $select: 'tipodocproveedor as t, count(*) as n, sum(valor_del_contrato) as v', $where: W2, $group: 'tipodocproveedor', $limit: '50' }),
+        q({ $select: 'count(distinct documento_proveedor) as n', $where: W2 }),
+        q({ $select: 'proveedor_adjudicado as p, documento_proveedor as d, count(*) as n, sum(valor_del_contrato) as v', $where: W2 ? W2 + ` AND (upper(proveedor_adjudicado) like '%ASOCIACI%MUNICIPI%' OR upper(proveedor_adjudicado) like '%SUPRADEPARTAMENTAL%' OR upper(proveedor_adjudicado) like '%FONDO MIXTO%' OR upper(objeto_del_contrato) like '%ADMINISTRACI%N DELEGADA%' OR upper(objeto_del_contrato) like '%ADMINISTRACI%N DE RECURSOS%' OR upper(objeto_del_contrato) like '%ADMINISTRACI%N DE LOS RECURSOS%')` : null, $group: 'proveedor_adjudicado, documento_proveedor', $order: 'v DESC', $limit: '50' }),
+        getJSON(DS.c2, { $select: 'modalidad_de_contratacion as m, count(*) as n, sum(valor_del_contrato) as v', $where: `departamento=${sq(D2)} AND ${per2}`, $group: 'modalidad_de_contratacion', $limit: '200' }).catch(() => []),
+        getJSON(DS.int, { $select: 'modalidad_de_contrataci_n as m, count(*) as n, sum(valor_contrato) as v', $where: `departamento_entidad=${sq(D)} AND origen='SECOPI' AND fecha_de_firma_del_contrato >= ${sq(P.a)} AND fecha_de_firma_del_contrato < ${sq(P.b)} AND valor_contrato < ${VALOR_MAX}`, $group: 'modalidad_de_contrataci_n', $limit: '200' }).catch(() => []),
+        W1 ? getJSON(DS.int, { $select: 'nombre_de_la_entidad as e, nit_de_la_entidad as nit, modalidad_de_contrataci_n as m, fecha_de_firma_del_contrato as f, valor_contrato as v, nom_raz_social_contratista as p, documento_proveedor as d, tipo_documento_proveedor as t, url_contrato as u, numero_del_contrato as k, objeto_a_contratar as o', $where: W1, $limit: '50000' }) : Promise.resolve([]),
+        garant ? q({ $select: 'count(*) as n', $where: W2 + ` AND modalidad_de_contratacion='Contratación directa' AND fecha_de_firma >= '${GARANTIAS.ini}' AND fecha_de_firma < '${GARANTIAS.fin}'` }) : Promise.resolve(null),
+        garant ? (n2.length ? getJSON(DS.c2, { $select: 'count(*) as n', $where: `departamento=${sq(D2)} AND ciudad in (${n2.map(sq).join(',')}) AND valor_del_contrato < ${VALOR_MAX} AND modalidad_de_contratacion='Contratación directa' AND fecha_de_firma >= '${GARANTIAS.base_a}' AND fecha_de_firma < '${GARANTIAS.base_b}'` }) : Promise.resolve([])) : Promise.resolve(null),
+      ]);
+      if (!ok()) return;
+      // SECOP I: quitar repetidos y valores imposibles
+      const seen = new Set(); const r1 = [];
+      for (const r of rows1) { const k = (r.u || '') + '|' + (r.k || '') + '|' + (r.nit || ''); if (seen.has(k)) continue; seen.add(k); const v = num(r.v); if (v >= VALOR_MAX) continue; r1.push({ ...r, v }); }
+
+      const ents = new Map(), mods = {}, provs = new Map(), meses = new Map();
+      let nC = 0, vT = 0, nNat = 0, vNat = 0;
+      const addEnt = (name, nit, n, v) => { const k = nit || N(name); const e = ents.get(k) || { name, n: 0, v: 0 }; e.n += n; e.v += v; ents.set(k, e); };
+      const addMod = (m, n, v) => { const k = modKey(m); const o = mods[k] || (mods[k] = { n: 0, v: 0 }); o.n += n; o.v += v; };
+      const addProv = (d, p, n, v) => { const k = (d && d !== 'No Definido' && d !== '0') ? String(d).replace(/\D/g, '') || N(p) : N(p); const o = provs.get(k) || { p, n: 0, v: 0 }; o.n += n; o.v += v; provs.set(k, o); };
+      const addMes = (iso, n, v) => { const k = String(iso).slice(0, 7); const o = meses.get(k) || { n: 0, v: 0 }; o.n += n; o.v += v; meses.set(k, o); };
+      for (const r of ent2) { addEnt(r.e, r.nit, +r.n, num(r.v)); nC += +r.n; vT += num(r.v); }
+      for (const r of mod2) addMod(r.m, +r.n, num(r.v));
+      for (const r of prov2) addProv(r.d, r.p, +r.n, num(r.v));
+      for (const r of mes2) addMes(r.mes, +r.n, num(r.v));
+      for (const r of td2) if (esNatural(r.t)) { nNat += +r.n; vNat += num(r.v); }
+      const del = new Map();
+      for (const r of del2) { const k = N(r.p); const o = del.get(k) || { p: r.p, n: 0, v: 0 }; o.n += +r.n; o.v += num(r.v); del.set(k, o); }
+      let gw = gw2 ? +((gw2[0] || {}).n || 0) : null, gb = gb2 ? +((gb2[0] || {}).n || 0) : null;
+      const provs1 = new Set();
+      for (const r of r1) {
+        addEnt(r.e, r.nit, 1, r.v); addMod(r.m, 1, r.v); addProv(r.d, r.p, 1, r.v); if (r.f) addMes(r.f, 1, r.v);
+        nC += 1; vT += r.v; if (esNatural(r.t)) { nNat += 1; vNat += r.v; }
+        provs1.add(String(r.d || N(r.p)));
+        if (esDelegada(r.p, r.o)) { const k = N(r.p); const o = del.get(k) || { p: r.p, n: 0, v: 0 }; o.n += 1; o.v += r.v; del.set(k, o); }
+        if (gw !== null && modKey(r.m) === 'directa' && r.f) {
+          const f = r.f.slice(0, 10);
+          if (f >= GARANTIAS.ini && f < GARANTIAS.fin) gw++;
+          if (f >= GARANTIAS.base_a && f < GARANTIAS.base_b) gb++;
+        }
+      }
+      const depMods = {}; let depV = 0;
+      for (const r of [...depMod2, ...depMod1]) { const k = modKey(r.m); depMods[k] = (depMods[k] || 0) + num(r.v); depV += num(r.v); }
+      res.c = {
+        nC, vT, nNat, vNat, ents: [...ents.values()].sort((a, b) => b.v - a.v), mods, depMods, depV,
+        provs: [...provs.values()].sort((a, b) => b.v - a.v), nProv: (+((nprov2[0] || {}).n || 0)) + provs1.size,
+        meses, del: [...del.values()].sort((a, b) => b.v - a.v), gw, gb, n1: r1.length,
+      };
+      setEst('c', 'ok', `Contratos: ${fmtN(nC)} (SECOP II ${fmtN(nC - r1.length)}, SECOP I ${fmtN(r1.length)})`);
+    } catch (e) {
+      res.cErr = String(e.message || e);
+      setEst('c', 'err', 'No se pudieron cargar los contratos: ' + res.cErr);
+    }
+  }
+
+  async function proyectos(res, ok) {
+    setEst('p', 'run', 'Proyectos de regalías…');
+    try {
+      const D = state.depto, M = res.munName;
+      const ocads = new Set();
+      for (const d of [D.toUpperCase(), U(D)]) for (const m of [M.toUpperCase(), U(M)]) ocads.add(d + ' - ' + m);
+      const rows = await getJSON(DS.sgr, {
+        $select: 'codigobpin, nombre, estado, valortotal, sector, entidadejecutora, codejecutor, ejecucionfisica, ejecucionfinanciera, nomocad, interventor',
+        $where: `upper(nomocad) in (${[...ocads].map(sq).join(',')}) OR codejecutor=${+state.mun}`, $limit: '5000',
+      });
+      if (!ok()) return;
+      const todos = rows.map(r => ({ ...r, v: num(r.valortotal), fis: r.ejecucionfisica == null ? null : num(r.ejecucionfisica), fin: r.ejecucionfinanciera == null ? null : num(r.ejecucionfinanciera) }));
+      const activos = todos.filter(r => N(r.estado) === 'en ejecucion');
+      const bpins = activos.map(r => r.codigobpin).slice(0, 400);
+      const chunks = []; for (let i = 0; i < bpins.length; i += 60) chunks.push(bpins.slice(i, i + 60));
+      const [contr, bas] = await Promise.all([
+        Promise.all(chunks.map(c => getJSON(DS.pc, { $select: 'bpin, proveedor, documentoproveedor, valorcontrato, estadocontrato, referenciacontrato, urlproceso, vigenciacontrato, objetodelcontrato', $where: `bpin in (${c.map(sq).join(',')})`, $limit: '5000' }))).then(a => a.flat()),
+        Promise.all(chunks.map(c => getJSON(DS.bas, { $select: 'bpin, horizonte, subestadoproyecto', $where: `bpin in (${c.map(sq).join(',')})`, $limit: '5000' }))).then(a => a.flat()),
+      ]);
+      if (!ok()) return;
+      const porB = new Map(); for (const c of contr) { (porB.get(c.bpin) || porB.set(c.bpin, []).get(c.bpin)).push(c); }
+      const basB = new Map(bas.map(b => [b.bpin, b]));
+      const anio = +hoyISO().slice(0, 4);
+      for (const p of activos) {
+        const cs = (porB.get(p.codigobpin) || []).map(c => ({ ...c, v: num(c.valorcontrato) })).sort((a, b) => b.v - a.v);
+        p.contratos = cs; p.vContr = cs.reduce((s, c) => s + c.v, 0);
+        const b = basB.get(p.codigobpin); p.horizonte = b ? b.horizonte : ''; p.subestado = b ? String(b.subestadoproyecto || '').replace(/\s+/g, ' ').trim() : '';
+        const fin = (p.horizonte.match(/(\d{4})\s*$/) || [])[1];
+        p.flags = [];
+        if (p.fis != null && p.fin != null && p.fin - p.fis >= 20) p.flags.push({ k: 'brecha', t: `Pagado ${fmtN(p.fin)} % y construido ${fmtN(p.fis)} %` });
+        if (fin && +fin <= anio - 2 && (p.fis == null || p.fis < 100)) p.flags.push({ k: 'vencido', t: `Debía terminar en ${fin}` });
+        if (!cs.length) p.flags.push({ k: 'sinContratos', t: 'Sin contratos asociados en Mapa Inversiones' });
+        p.tercero = !/^(MUNICIPIO|ALCALD)/.test(U(p.entidadejecutora)) && U(p.entidadejecutora).indexOf(U(M)) < 0 || /ASOCIACI|FONDO MIXTO/.test(U(p.entidadejecutora));
+      }
+      res.p = { todos, activos, nTerm: todos.filter(r => N(r.estado) === 'terminado').length };
+      setEst('p', 'ok', `Proyectos de regalías: ${fmtN(todos.length)} (${fmtN(activos.length)} en ejecución)`);
+    } catch (e) {
+      res.pErr = String(e.message || e);
+      setEst('p', 'err', 'No se pudieron cargar los proyectos de regalías: ' + res.pErr);
+    }
+  }
+
+  async function inversion(res, ok) {
+    setEst('i', 'run', 'Inversión pública…');
+    try {
+      const { P } = res;
+      const a = +P.a.slice(0, 4), b = +addDays(P.b, -1).slice(0, 4);
+      const vig = []; for (let y = a; y <= b; y++) vig.push(String(y));
+      const W = `codigomunicipio=${sq(state.mun)} AND vigencia in (${vig.map(sq).join(',')})`;
+      const [porV, porS] = await Promise.all([
+        getJSON(DS.inv, { $select: 'vigencia, count(distinct bpin) as n, sum(valorvigente::number) as vig, sum(valorcomprometido::number) as comp, sum(valorobligado::number) as obl, sum(valorpagado::number) as pag', $where: W, $group: 'vigencia', $order: 'vigencia', $limit: '50' }),
+        getJSON(DS.inv, { $select: 'sectorproyecto as s, sum(valorvigente::number) as vig, sum(valorpagado::number) as pag', $where: W, $group: 'sectorproyecto', $order: 'vig DESC', $limit: '40' }),
+      ]);
+      if (!ok()) return;
+      res.i = { porV, porS, vig };
+      setEst('i', 'ok', `Inversión pública: ${porV.length ? 'vigencias ' + porV.map(r => r.vigencia).join(', ') : 'sin datos'}`);
+    } catch (e) {
+      res.iErr = String(e.message || e);
+      setEst('i', 'err', 'No se pudo cargar la inversión pública: ' + res.iErr);
+    }
+  }
+
+  async function furag(res, ok) {
+    setEst('f', 'run', 'Desempeño institucional (FURAG)…');
+    try {
+      const M = res.munName.replace(/,?\s*D\.?\s*C\.?$/i, '');
+      const terms = [...new Set([U(M), M.toUpperCase()])];
+      const rows = await getJSON(DS.furag, {
+        $select: 'entidad, vigencia, id_indice, puntaje_entidad, promedio_grupo_par, quintil_grupo_par',
+        $where: `id_indice in (${POLITICAS.map(p => sq(p[0])).join(',')}) AND upper(entidad) like 'ALCALD%' AND (${terms.map(t => `upper(entidad) like ${sq('%' + t + '%')}`).join(' OR ')})`,
+        $limit: '2000',
+      });
+      if (!ok()) return;
+      const t = N(M), dN = N(state.depto);
+      const score = e => {
+        const n = N(e).replace(/^alcaldia (municipal |distrital |mayor )?(de |del )?/, '');
+        if (!(n === t || n.startsWith(t + ' '))) return 0;
+        const resto = n.slice(t.length).trim();
+        if (!resto) return 2;
+        if (resto.includes(dN) || dN.includes(resto)) return 3;
+        if (/^(dc|d c)$/.test(resto)) return 2;
+        return 0;
+      };
+      const ents = [...new Set(rows.map(r => r.entidad))].map(e => [e, score(e)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+      // si el nombre exacto existe pero hay homónimos con sufijo de otro departamento, se usa el exacto
+      const ent = ents.length ? ents[0][0] : null;
+      const nombres = new Set(rows.filter(r => r.entidad && ent && N(r.entidad) === N(ent)).map(r => r.entidad));
+      res.f = { ent, rows: rows.filter(r => nombres.has(r.entidad)) };
+      setEst('f', 'ok', ent ? `FURAG: ${titulo(ent)}` : 'FURAG: no se encontró la alcaldía');
+    } catch (e) {
+      res.fErr = String(e.message || e);
+      setEst('f', 'err', 'No se pudo cargar el FURAG: ' + res.fErr);
+    }
+  }
+
+  /* ---------- pintar ---------- */
+  function pintarResumen(res) {
+    const c = res.c, p = res.p;
+    const partes = [];
+    if (c) {
+      const dir = c.vT ? (c.mods.directa ? c.mods.directa.v : 0) / c.vT : NaN;
+      const sc = c.vT ? ((c.mods.directa ? c.mods.directa.v : 0) + (c.mods.especial ? c.mods.especial.v : 0)) / c.vT : NaN;
+      partes.push(`<p>Entre el ${esc(fmtFecha(res.P.a))} y el ${esc(fmtFecha(addDays(res.P.b, -1)))}, las entidades con sede en <b>${esc(res.munName)}</b> firmaron <b>${fmtN(c.nC)} contratos</b> por <span class="mk"><b>${esc(money(c.vT))}</b></span>. El <b>${pct(sc)}</b> del valor se contrató sin competencia (directa o régimen especial).</p>`);
+    }
+    const nSen = (res.sen || []).filter(s => s.p === 3).length;
+    const extra = [];
+    if (res.sen) extra.push(nSen ? `<b>${nSen} ${nSen === 1 ? 'señal' : 'señales'}</b> para revisar` : 'ninguna señal municipal para revisar');
+    if (p) extra.push(p.activos.length ? `${fmtN(p.activos.length)} ${p.activos.length === 1 ? 'proyecto' : 'proyectos'} de regalías en ejecución por ${esc(money(p.activos.reduce((s, r) => s + r.v, 0)))}` : 'ningún proyecto de regalías en ejecución');
+    if (extra.length) partes.push(`<p>${extra.join(' · ')}.</p>`);
+    if (!c && res.cErr) partes.push('<p>No fue posible consultar la contratación. Intenta de nuevo en unos minutos.</p>');
+    $('#resumen').innerHTML = partes.join('') || '<p>Sin datos.</p>';
+  }
+  function fmtFecha(iso) { const [y, m, d] = iso.split('-'); return `${+d} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][+m - 1]} de ${y}`; }
+
+  function pintarContratacion(res) {
+    const c = res.c; if (!c) return;
+    const dir = c.vT ? (c.mods.directa ? c.mods.directa.v : 0) / c.vT : NaN;
+    $('#kvContr').innerHTML = [
+      ['Contratos', fmtN(c.nC)], ['Valor', money(c.vT)], ['Contratación directa', pct(dir) + ' del valor'],
+      ['Contratistas distintos', fmtN(c.nProv)], ['Con personas naturales', `${pct(c.nC ? c.nNat / c.nC : NaN)} de los contratos`],
+    ].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+    // meses
+    const P = res.P; const ini = P.a.slice(0, 7), fin = addDays(P.b, -1).slice(0, 7);
+    const ks = []; let [y, m] = ini.split('-').map(Number);
+    while (`${y}-${String(m).padStart(2, '0')}` <= fin) { ks.push(`${y}-${String(m).padStart(2, '0')}`); m++; if (m > 12) { m = 1; y++; } }
+    const mx = Math.max(1, ...ks.map(k => (c.meses.get(k) || {}).v || 0));
+    $('#meses').innerHTML = ks.map(k => { const o = c.meses.get(k) || { n: 0, v: 0 }; const [yy, mm] = k.split('-'); return `<div class="m${k === '2026-01' ? ' pre' : ''}" title="${MESES[+mm - 1]} ${yy}: ${fmtN(o.n)} contratos por ${money(o.v)}"><i style="height:${Math.max(o.v ? 1 : 0, Math.round(100 * o.v / mx))}%"></i></div>`; }).join('');
+    $('#mesesLbl').innerHTML = ks.map(k => { const [yy, mm] = k.split('-'); return `<span>${mm === '01' ? yy : (ks.length <= 18 ? MESES[+mm - 1] : '')}</span>`; }).join('');
+    // modalidades
+    const orden = Object.keys(MOD_LABEL).filter(k => c.mods[k]).sort((a, b) => c.mods[b].v - c.mods[a].v);
+    $('#tMod tbody').innerHTML = orden.map(k => `<tr><td>${MOD_LABEL[k]}</td><td>${fmtN(c.mods[k].n)}</td><td>${money(c.mods[k].v)}</td><td>${pct(c.vT ? c.mods[k].v / c.vT : NaN)}</td><td>${pct(c.depV ? (c.depMods[k] || 0) / c.depV : NaN)}</td></tr>`).join('') || '<tr><td colspan="5">Sin contratos en el periodo.</td></tr>';
+    // entidades
+    const E = c.ents.slice(0, 15);
+    $('#tEnt tbody').innerHTML = E.map(e => `<tr><td class="wrap-txt">${esc(titulo(e.name))}</td><td>${fmtN(e.n)}</td><td>${money(e.v)}</td></tr>`).join('') || '<tr><td colspan="3">Sin datos.</td></tr>';
+    $('#entCuenta').textContent = c.ents.length > 15 ? `Se muestran 15 de ${fmtN(c.ents.length)} entidades.` : '';
+    // contratistas
+    const pr = c.provs.slice(0, 15);
+    $('#tProv tbody').innerHTML = pr.map(o => `<tr><td class="wrap-txt">${esc(titulo(o.p))}${esBanco(o.p) ? '<span class="sub">Entidad financiera (crédito)</span>' : ''}</td><td>${fmtN(o.n)}</td><td>${money(o.v)}</td><td>${pct(c.vT ? o.v / c.vT : NaN, 1)}</td></tr>`).join('') || '<tr><td colspan="4">Sin datos.</td></tr>';
+    const t10 = c.provs.slice(0, 10).reduce((s, o) => s + o.v, 0);
+    $('#provCuenta').innerHTML = c.vT ? `Los 10 contratistas con más valor reciben el <b>${pct(t10 / c.vT)}</b> del total. <a href="/veeduria/?depto=${encodeURIComponent(state.depto)}&amp;sede=${encodeURIComponent(res.munName)}#contratistas">Ver contratistas en Ojo al contrato</a>.` : '';
+  }
+
+  function pintarProyectos(res) {
+    const p = res.p;
+    if (!p) { $('#proyList').innerHTML = `<div class="empty">${res.pErr ? 'No se pudieron consultar los proyectos de regalías.' : 'Sin datos.'}</div>`; return; }
+    const A = p.activos; const vA = A.reduce((s, r) => s + r.v, 0);
+    const nSen = A.filter(r => r.flags.length).length;
+    $('#kvProy').innerHTML = [
+      ['En ejecución', `${fmtN(A.length)} por ${money(vA)}`], ['Terminados', fmtN(p.nTerm)],
+      ['Con alguna señal', fmtN(nSen)], ['Ejecutados por un tercero', fmtN(A.filter(r => r.tercero).length)],
+    ].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+    state.proy = res.p; state.proyLimit = 12; renderProy();
+  }
+  function renderProy() {
+    const p = state.proy; if (!p) return;
+    let A = p.activos.slice();
+    if ($('#fProy').value === 'senal') A = A.filter(r => r.flags.length);
+    const o = $('#oProy').value;
+    A.sort(o === 'brecha' ? (a, b) => ((b.fin ?? 0) - (b.fis ?? 0)) - ((a.fin ?? 0) - (a.fis ?? 0)) : o === 'fisico' ? (a, b) => (a.fis ?? 101) - (b.fis ?? 101) : (a, b) => b.v - a.v);
+    if (!A.length) { $('#proyList').innerHTML = '<div class="empty">No hay proyectos de regalías en ejecución para este municipio con ese filtro.</div>'; $('#proyMore').innerHTML = ''; return; }
+    const bar = (cls, v, lbl) => `<div class="bar ${cls}"><i style="width:${Math.max(0, Math.min(100, v ?? 0))}%"></i></div><small>${lbl}: ${v == null ? 'sin dato' : fmtN(v) + ' %'}</small>`;
+    $('#proyList').innerHTML = A.slice(0, state.proyLimit).map(r => `
+      <article class="pj">
+        <div class="pj-top">${r.flags.map(f => `<span class="flag">${esc(f.t)}</span>`).join('')}${r.tercero ? '<span class="ctx">Lo ejecuta un tercero</span>' : ''}</div>
+        <div class="pj-name">${esc(r.nombre)}</div>
+        <div class="grid2" style="gap:10px 24px">
+          <div class="pj-meta"><span><b>${esc(money(r.v))}</b></span><span>BPIN ${esc(r.codigobpin)}</span><span>${esc(titulo(r.sector || ''))}</span>${r.horizonte ? `<span>Horizonte ${esc(r.horizonte)}</span>` : ''}<span>Ejecuta: ${esc(titulo(r.entidadejecutora || ''))}</span>${r.interventor ? `<span>Interventoría: ${esc(titulo(r.interventor))}</span>` : ''}</div>
+          <div class="avance">${bar('fis', r.fis, 'Avance físico')}${bar('fin', r.fin, 'Avance financiero')}</div>
+        </div>
+        ${r.contratos.length ? `<details><summary>${fmtN(r.contratos.length)} ${r.contratos.length === 1 ? 'contrato' : 'contratos'} por ${esc(money(r.vContr))}</summary>
+          <div class="tblwrap"><table class="tbl"><thead><tr><th>Contratista</th><th>Objeto</th><th>Valor</th><th>Estado</th><th>SECOP</th></tr></thead><tbody>
+          ${r.contratos.slice(0, 40).map(c => `<tr><td class="wrap-txt">${esc(titulo(c.proveedor))}</td><td class="wrap-txt">${esc(String(c.objetodelcontrato || '').slice(0, 220))}</td><td class="n">${esc(money(c.v))}</td><td class="n">${esc(c.estadocontrato || '')}</td><td class="n">${/^https?:/.test(c.urlproceso || '') ? `<a href="${esc(c.urlproceso)}" target="_blank" rel="noopener">Ver</a>` : '—'}</td></tr>`).join('')}
+          </tbody></table></div>${r.contratos.length > 40 ? `<p class="cuenta">Se muestran 40 de ${fmtN(r.contratos.length)} contratos.</p>` : ''}</details>` : ''}
+        <div class="pj-meta"><a href="https://mapainversiones.dnp.gov.co/Home/FichaProyectosMenu?Usuario=Anonimo&Proyecto=${encodeURIComponent(r.codigobpin)}" target="_blank" rel="noopener">Ficha del proyecto en Mapa Inversiones</a></div>
+      </article>`).join('');
+    $('#proyMore').innerHTML = A.length > state.proyLimit ? `<button class="btn" type="button" id="btnMasProy">Ver más (${fmtN(A.length - state.proyLimit)} restantes)</button>` : '';
+  }
+
+  function pintarInversion(res) {
+    const i = res.i;
+    if (!i || !i.porV.length) { $('#tInv tbody').innerHTML = `<tr><td colspan="7">${res.iErr ? 'No se pudo consultar.' : 'Sin datos de inversión para este municipio en el periodo.'}</td></tr>`; return; }
+    $('#tInv tbody').innerHTML = i.porV.map(r => `<tr><td>${esc(r.vigencia)}</td><td>${fmtN(r.n)}</td><td>${money(num(r.vig))}</td><td>${money(num(r.comp))}</td><td>${money(num(r.obl))}</td><td>${money(num(r.pag))}</td><td>${pct(num(r.vig) ? num(r.pag) / num(r.vig) : NaN)}</td></tr>`).join('');
+    const S = i.porS.filter(r => num(r.vig) > 0).slice(0, 10); const mx = Math.max(1, ...S.map(r => num(r.vig)));
+    $('#tSecTit').textContent = `En qué sectores (${i.vig[0]} a ${i.vig[i.vig.length - 1]})`;
+    $('#secBars').innerHTML = S.map(r => `<div class="bar-row"><span class="lbl">${esc(titulo(r.s || 'Sin sector'))}</span><span class="num">${money(num(r.vig))} · pagado ${pct(num(r.pag) / num(r.vig))}</span><div class="bar"><i style="width:${(100 * num(r.vig) / mx).toFixed(1)}%"></i></div></div>`).join('');
+  }
+
+  function pintarFurag(res) {
+    const f = res.f;
+    if (!f || !f.ent) { $('#furagEnt').textContent = res.fErr ? 'No se pudo consultar el FURAG.' : 'No se encontró la alcaldía en el FURAG.'; $('#tFurag thead').innerHTML = ''; return; }
+    const years = [...new Set(f.rows.map(r => r.vigencia))].sort();
+    const ult = years[years.length - 1];
+    $('#furagEnt').textContent = `Entidad: ${titulo(f.ent)}. Vigencias ${years.join(', ')}.`;
+    $('#tFurag thead').innerHTML = `<tr><th>Política</th>${years.map(y => `<th>${y}</th>`).join('')}<th>Promedio similares ${ult}</th><th>Quintil ${ult}</th></tr>`;
+    const get = (id, y) => f.rows.find(r => r.id_indice === id && r.vigencia === y);
+    $('#tFurag tbody').innerHTML = POLITICAS.map(([id, nm]) => {
+      const u = get(id, ult);
+      return `<tr><td class="wrap-txt">${esc(nm)}</td>${years.map(y => { const r = get(id, y); return `<td>${r ? num(r.puntaje_entidad).toLocaleString('es-CO', { maximumFractionDigits: 1 }) : '—'}</td>`; }).join('')}<td>${u ? num(u.promedio_grupo_par).toLocaleString('es-CO', { maximumFractionDigits: 1 }) : '—'}</td><td>${u && u.quintil_grupo_par ? `<span class="q q${esc(u.quintil_grupo_par)}">${esc(u.quintil_grupo_par)}</span>` : '—'}</td></tr>`;
+    }).join('');
+  }
+
+  function pintarSenales(res) {
+    const S = [];
+    const c = res.c, p = res.p, f = res.f;
+    const sin = (t, motivo) => S.push({ p: 0, t, d: motivo });
+    if (c && c.vT > 0) {
+      const vm = k => (c.mods[k] ? c.mods[k].v : 0);
+      const dir = (vm('directa') + vm('especial')) / c.vT, dd = c.depV ? ((c.depMods.directa || 0) + (c.depMods.especial || 0)) / c.depV : NaN;
+      const alto = dir >= 0.6 && Number.isFinite(dd) && dir - dd >= 0.15;
+      S.push({ p: alto ? 3 : 1, t: 'Contratación sin competencia', d: `${pct(dir)} del valor se contrató sin competencia: ${pct(vm('directa') / c.vT)} por contratación directa y ${pct(vm('especial') / c.vT)} por régimen especial. En el departamento, ${pct(dd)}.`, q: 'Pide los estudios previos y la justificación de la modalidad de los contratos más grandes que no pasaron por un proceso competitivo.' });
+      const top = c.provs.find(o => !esBanco(o.p));
+      if (top) {
+        const sh = top.v / c.vT;
+        S.push({ p: sh >= 0.25 ? 3 : 1, t: 'Concentración en un contratista', d: `El contratista con más valor, ${titulo(top.p)}, recibe el ${pct(sh, 1)} del total (${fmtN(top.n)} ${top.n === 1 ? 'contrato' : 'contratos'} por ${money(top.v)}).`, q: 'Revisa si sus contratos salieron de procesos competitivos y cuántos oferentes se presentaron.' });
+      }
+      const vDel = c.del.reduce((s, o) => s + o.v, 0), shD = vDel / c.vT;
+      S.push({ p: shD >= 0.10 ? 3 : 1, t: 'Administración delegada de recursos', d: vDel ? `${pct(shD, 1)} del valor (${money(vDel)}) va a asociaciones de municipios, fondos mixtos o contratos para administrar recursos${c.del[0] ? `; el mayor es ${titulo(c.del[0].p)} con ${money(c.del[0].v)}` : ''}.` : 'No se encontraron contratos con asociaciones de municipios, fondos mixtos ni de administración de recursos.', q: 'En estos convenios la obra la contrata un tercero. Pide los contratos derivados y los informes de supervisión del convenio.' });
+      if (c.gw != null && c.gb != null) {
+        const r = c.gb ? c.gw / c.gb : NaN;
+        const pico = c.gw >= 10 && (r >= 2 || !c.gb);
+        S.push({ p: pico ? 3 : 1, t: 'Contratación directa antes de la Ley de Garantías', d: `Del 17 al 31 de enero de 2026 se firmaron ${fmtN(c.gw)} contratos directos; en las mismas fechas de 2025, ${fmtN(c.gb)}${Number.isFinite(r) && c.gb ? ` (${r.toLocaleString('es-CO', { maximumFractionDigits: 1 })} veces)` : ''}.`, q: 'Un pico justo antes de la restricción electoral puede ser planeación apurada o contratación con fines políticos. Revisa objetos y contratistas de esas dos semanas.' });
+      }
+    } else if (res.cErr) sin('Contratación', 'No se pudo consultar la contratación.');
+    else sin('Contratación', 'No hay contratos del municipio en el periodo elegido.');
+    if (p && !p.activos.length) sin('Proyectos de regalías', `No hay proyectos de regalías en ejecución (${fmtN(p.nTerm)} terminados).`);
+    else if (p) {
+      const A = p.activos;
+      const br = A.filter(r => r.flags.some(x => x.k === 'brecha')), ve = A.filter(r => r.flags.some(x => x.k === 'vencido')), sc = A.filter(r => r.flags.some(x => x.k === 'sinContratos'));
+      const v = arr => money(arr.reduce((s, r) => s + r.v, 0));
+      S.push({ p: br.length ? 3 : 1, t: 'Regalías: pagado por encima de lo construido', d: br.length ? `${fmtN(br.length)} ${br.length === 1 ? 'proyecto' : 'proyectos'} en ejecución (${v(br)}) reportan un avance financiero al menos 20 puntos mayor que el físico.` : (A.length === 1 ? 'El único proyecto en ejecución no tiene esa diferencia.' : `Ninguno de los ${fmtN(A.length)} proyectos en ejecución tiene esa diferencia.`), q: 'Pide el último informe de interventoría y compara el avance de obra con lo pagado.' });
+      S.push({ p: ve.length ? 3 : 1, t: 'Regalías: más de un año de retraso', d: ve.length ? `${fmtN(ve.length)} ${ve.length === 1 ? 'proyecto sigue' : 'proyectos siguen'} en ejecución más de un año después del año en que debían terminar (${v(ve)}).` : 'Ningún proyecto en ejecución lleva más de un año de retraso frente a su horizonte.', q: 'Pregunta por las prórrogas, suspensiones y su justificación.' });
+      S.push({ p: sc.length ? 3 : 1, t: 'Regalías: en ejecución sin contratos publicados', d: sc.length ? `${fmtN(sc.length)} ${sc.length === 1 ? 'proyecto' : 'proyectos'} en ejecución (${v(sc)}) no tienen contratos asociados en Mapa Inversiones.` : 'Todos los proyectos en ejecución tienen contratos asociados.', q: 'Puede ser un rezago en el reporte. Pide a la entidad ejecutora los contratos del proyecto.' });
+    } else sin('Proyectos de regalías', res.pErr ? 'No se pudieron consultar los proyectos.' : 'Sin proyectos.');
+    if (f && f.ent) {
+      const ult = [...new Set(f.rows.map(r => r.vigencia))].sort().pop();
+      const bajo = ['POL05', 'POL15'].map(id => f.rows.find(r => r.id_indice === id && r.vigencia === ult)).filter(r => r && num(r.puntaje_entidad) < num(r.promedio_grupo_par));
+      const nm = { POL05: 'compras y contratación', POL15: 'transparencia' };
+      S.push({ p: bajo.length ? 3 : 1, t: 'Compras y transparencia (FURAG)', d: bajo.length ? `En ${ult}, la alcaldía reportó un puntaje por debajo del promedio de entidades similares en ${bajo.map(r => `${nm[r.id_indice]} (${num(r.puntaje_entidad).toLocaleString('es-CO', { maximumFractionDigits: 1 })} frente a ${num(r.promedio_grupo_par).toLocaleString('es-CO', { maximumFractionDigits: 1 })})`).join(' y ')}.` : `En ${ult}, la alcaldía quedó en o por encima del promedio de entidades similares en compras y contratación y en transparencia.`, q: 'Es una autoevaluación. Contrasta con lo que publica en SECOP y en su sitio de transparencia.' });
+    } else sin('Desempeño institucional', res.fErr ? 'No se pudo consultar el FURAG.' : 'No se encontró la alcaldía en el FURAG.');
+    S.sort((a, b) => b.p - a.p);
+    res.sen = S;
+    const lbl = { 3: 'Para revisar', 1: 'Sin señal', 0: 'Sin datos' };
+    $('#sigList').innerHTML = S.map(s => `<article class="card p${s.p}"><div class="card-top"><span class="estado">${lbl[s.p]}</span></div><p class="obj">${esc(s.t)}</p><p class="dato">${esc(s.d)}</p>${s.p === 3 && s.q ? `<p class="que">Qué revisar: ${esc(s.q)}</p>` : ''}</article>`).join('');
+  }
+
+  /* ---------- controles ---------- */
+  function syncURL() {
+    try { const q = new URLSearchParams({ depto: state.depto, mun: state.mun, periodo: state.periodo }); history.replaceState(null, '', '?' + q.toString() + location.hash); } catch (e) {}
+  }
+  function llenarMun() {
+    const dep = DIVI[state.depto];
+    if (!dep.m.some(m => m[0] === state.mun)) {
+      const cap = { '85': '85001', '50': '50001', '81': '81001', '99': '99001', '95': '95001' }[dep.c];
+      state.mun = (cap && dep.m.some(m => m[0] === cap)) ? cap : (dep.m.find(m => m[0].endsWith('001')) || dep.m[0])[0];
+    }
+    $('#mun').innerHTML = dep.m.map(m => `<option value="${m[0]}">${esc(m[1])}</option>`).join('');
+    $('#mun').value = state.mun;
+  }
+  function contarVisita() {
+    const el = $('#visitasPie');
+    const mostrar = j => { if (el && j && j.total) el.textContent = `· ${fmtN(j.total)} visitas`; };
+    try {
+      const k = `visita:municipio:${hoyISO()}`;
+      if (localStorage.getItem(k)) { fetch('/api/visitas?sitio=municipio').then(r => r.json()).then(mostrar).catch(() => {}); return; }
+      localStorage.setItem(k, '1');
+      fetch('/api/visitas', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sitio: 'municipio' }) }).then(r => r.json()).then(mostrar).catch(() => {});
+    } catch (e) {}
+  }
+  function init() {
+    try {
+      const qs = new URLSearchParams(location.search);
+      const d = qs.get('depto'); if (d) { const k = Object.keys(DIVI).find(x => N(x) === N(d)); if (k) state.depto = k; }
+      const m = qs.get('mun'); if (m) { const dep = DIVI[state.depto]; const hit = dep.m.find(x => x[0] === m || N(x[1]) === N(m)); if (hit) state.mun = hit[0]; }
+      const p = qs.get('periodo'); if (p && P0.some(x => x.id === p)) state.periodo = p;
+    } catch (e) {}
+    $('#depto').innerHTML = Object.keys(DIVI).map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+    $('#depto').value = state.depto;
+    llenarMun();
+    $('#periodo').innerHTML = P0.map(p => `<option value="${p.id}">${esc(p.label)}</option>`).join('');
+    $('#periodo').value = state.periodo;
+    $('#depto').addEventListener('change', e => { state.depto = e.target.value; llenarMun(); cargar(); });
+    $('#mun').addEventListener('change', e => { state.mun = e.target.value; cargar(); });
+    $('#periodo').addEventListener('change', e => { state.periodo = e.target.value; cargar(); });
+    $('#fProy').addEventListener('change', () => { state.proyLimit = 12; renderProy(); });
+    $('#oProy').addEventListener('change', () => { state.proyLimit = 12; renderProy(); });
+    document.addEventListener('click', e => { if (e.target && e.target.id === 'btnMasProy') { state.proyLimit += 12; renderProy(); } });
+    contarVisita();
+    cargar();
+  }
+  init();
+})();
+</script>
+<!-- INVERPRO IA · componente legal -->
+<script type="application/json" id="inverpro-legal-config">{"id": "radar-secop", "modo": "herramienta", "version": "2026-11-23", "titular": {"nombre": "Inverpro Col S.A.S.", "nit": "901.006.761-2", "ciudad": "Yopal, Casanare", "correo": "gerencia.inverpro@gmail.com"}, "puntos": ["Usa datos abiertos de contratación pública (SECOP, datos.gov.co) y de otros registros oficiales, que pueden tener errores, duplicados o retrasos. Verifique siempre en la fuente oficial antes de decidir, ofertar o denunciar.", "Los resultados son indicios para revisar, no hallazgos ni imputaciones. No declaran responsabilidad de nadie y rige la presunción de inocencia.", "El asistente de consulta y la lectura asistida de pliegos usan inteligencia artificial (Anthropic): usted está interactuando con un sistema automático que puede equivocarse. Para responder, se envían a ese proveedor su pregunta o los fragmentos del pliego necesarios.", "Si registra un correo o un chat de Telegram para los avisos del agente, esos datos se usan solo para enviarle los avisos.", "El contador de visitas es anónimo: no guarda su dirección IP ni datos personales."], "herramienta": "Ficha del municipio"}</script>
+<script>/* INVERPRO IA · Componente legal: pie de página con titular y créditos, y aceptación expresa de términos la primera vez que se usa la herramienta. */
+(function () {
+  var cfgEl = document.getElementById("inverpro-legal-config");
+  if (!cfgEl) return;
+  var C;
+  try { C = JSON.parse(cfgEl.textContent); } catch (e) { return; }
+  var KEY = "inverpro-legal:" + C.id;
+  var BASE = "https://inverpro-col.netlify.app";
+  var TERMINOS = C.terminos || BASE + "/terminos";
+  var POLITICA = C.politica || BASE + "/privacidad";
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function leer() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
+  function guardar(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+
+  var CSS = [
+    ":host{all:initial;display:block;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color-scheme:light dark}",
+    ".pie{background:#F4F3F0;color:#5E646B;border-top:1px solid #DCDAD5;padding:14px clamp(16px,4vw,32px) 16px;font-size:12.5px;line-height:1.55}",
+    ".pie b{color:#131518;font-weight:600}",
+    ".pie a,.pie button{color:#131518;text-decoration:underline;text-underline-offset:2px;background:none;border:0;padding:0;font:inherit;cursor:pointer}",
+    ".pie .links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}",
+    ".velo{position:fixed;inset:0;z-index:2147483647;background:rgba(10,12,14,.62);display:flex;align-items:center;justify-content:center;padding:16px}",
+    ".caja{background:#fff;color:#131518;max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow:auto;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.35);padding:24px clamp(18px,4vw,28px) 20px;font-size:15px;line-height:1.55}",
+    ".caja .kick{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#B0262B;margin:0 0 6px}",
+    ".caja h2{font-size:21px;line-height:1.25;margin:0 0 10px;font-weight:650}",
+    ".caja p{margin:0 0 10px;color:#3D4247}",
+    ".caja ul{margin:0 0 12px;padding-left:20px;color:#3D4247}",
+    ".caja li{margin:0 0 6px}",
+    ".caja a{color:#131518}",
+    ".acepta{display:flex;gap:10px;align-items:flex-start;background:#F4F3F0;border-radius:10px;padding:12px;margin:14px 0;cursor:pointer}",
+    ".acepta input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#B0262B}",
+    ".botones{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center}",
+    ".btn{font:inherit;font-weight:600;border-radius:9px;padding:10px 18px;cursor:pointer;border:1px solid #131518}",
+    ".btn.si{background:#131518;color:#fff}",
+    ".btn.si:disabled{opacity:.35;cursor:not-allowed}",
+    ".btn.no{background:#fff;color:#131518;border-color:#DCDAD5}",
+    ".ver{font-size:12px;color:#7A8086;margin:12px 0 0}",
+    "@media (prefers-color-scheme:dark){.pie{background:#16181B;color:#A1A7AD;border-top-color:#2B3035}.pie b,.pie a,.pie button{color:#EDEDEC}.caja{background:#1C1F22;color:#EDEDEC}.caja p,.caja ul{color:#C9CDD1}.caja a{color:#EDEDEC}.acepta{background:#26292D}.btn{border-color:#EDEDEC}.btn.si{background:#EDEDEC;color:#131518}.btn.no{background:#1C1F22;color:#EDEDEC;border-color:#3A3F44}.caja .kick{color:#EF5257}}",
+    "@media print{.pie{background:none;border-top:1px solid #999}.velo{display:none}}"
+  ].join("");
+
+  var T = C.titular || {};
+  var titularTxt = esc(T.nombre) + (T.nit ? " · NIT " + esc(T.nit) : "") + (T.ciudad ? " · " + esc(T.ciudad) : "");
+  var titularFrase = esc(T.nombre) + (T.nit || T.ciudad ? " (" + [T.nit ? "NIT " + esc(T.nit) : "", esc(T.ciudad || "")].filter(Boolean).join(", ") + ")" : "");
+
+  function pie() {
+    var host = document.createElement("inverpro-legal-pie");
+    var root = host.attachShadow ? host.attachShadow({ mode: "open" }) : host;
+    root.innerHTML = "<style>" + CSS + "</style><div class=\"pie\" role=\"contentinfo\">" +
+      "<div><b>" + esc(C.herramienta) + "</b> · © " + new Date().getFullYear() + " " + titularTxt + " · Todos los derechos reservados · Desarrollado por <b>INVERPRO IA</b>" +
+      (T.correo ? " · <a href=\"mailto:" + esc(T.correo) + "\">" + esc(T.correo) + "</a>" : "") + "</div>" +
+      (C.aviso ? "<div>" + esc(C.aviso) + "</div>" : "") +
+      "<div class=\"links\"><a href=\"" + esc(TERMINOS) + "\" target=\"_blank\" rel=\"noopener\">Términos de uso</a><a href=\"" + esc(POLITICA) + "\" target=\"_blank\" rel=\"noopener\">Política de tratamiento de datos</a>" +
+      (C.modo === "herramienta" ? "<button type=\"button\" data-ver>Ver condiciones aceptadas</button>" : "") + "</div></div>";
+    document.body.appendChild(host);
+    var b = root.querySelector("[data-ver]");
+    if (b) b.addEventListener("click", function () { modal(true); });
+  }
+
+  function modal(soloVer) {
+    var previo = leer();
+    var host = document.createElement("inverpro-legal-aceptacion");
+    var root = host.attachShadow ? host.attachShadow({ mode: "open" }) : host;
+    var puntos = (C.puntos || []).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("");
+    root.innerHTML = "<style>" + CSS + "</style><div class=\"velo\"><div class=\"caja\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"t\">" +
+      "<p class=\"kick\">Condiciones de uso</p>" +
+      "<h2 id=\"t\">Antes de usar " + esc(C.herramienta) + "</h2>" +
+      "<p>" + esc(C.herramienta) + " es una herramienta de " + titularFrase + ", desarrollada por INVERPRO IA, la línea de inteligencia artificial de Inverpro Col S.A.S. Está en versión beta.</p>" +
+      (puntos ? "<ul>" + puntos + "</ul>" : "") +
+      (soloVer && previo
+        ? "<p class=\"ver\">Usted aceptó la versión " + esc(previo.v) + " de estas condiciones el " + esc(new Date(previo.fecha).toLocaleString("es-CO")) + ".</p><div class=\"botones\"><a href=\"" + esc(TERMINOS) + "\" target=\"_blank\" rel=\"noopener\">Leer los términos completos</a><button class=\"btn si\" type=\"button\" data-cerrar>Cerrar</button></div>"
+        : "<label class=\"acepta\"><input type=\"checkbox\" data-chk><span>He leído y acepto los <a href=\"" + esc(TERMINOS) + "\" target=\"_blank\" rel=\"noopener\">términos de uso</a> y autorizo el tratamiento de mis datos según la <a href=\"" + esc(POLITICA) + "\" target=\"_blank\" rel=\"noopener\">política de tratamiento de datos</a>.</span></label>" +
+          "<div class=\"botones\"><button class=\"btn no\" type=\"button\" data-no>No acepto</button><button class=\"btn si\" type=\"button\" data-si disabled>Acepto y continuar</button></div>" +
+          "<p class=\"ver\">Versión " + esc(C.version) + " de las condiciones. Su aceptación queda guardada en este navegador con la fecha y la versión.</p>") +
+      "</div></div>";
+    document.body.appendChild(host);
+    var chk = root.querySelector("[data-chk]"), si = root.querySelector("[data-si]"), no = root.querySelector("[data-no]"), cerrar = root.querySelector("[data-cerrar]");
+    function quitar() { host.remove(); }
+    if (chk) chk.addEventListener("change", function () { si.disabled = !chk.checked; });
+    if (si) si.addEventListener("click", function () { if (!chk.checked) return; guardar({ v: C.version, fecha: new Date().toISOString() }); quitar(); });
+    if (no) no.addEventListener("click", function () { location.href = BASE + "/"; });
+    if (cerrar) cerrar.addEventListener("click", quitar);
+    setTimeout(function () { var f = chk || cerrar; if (f) f.focus(); }, 30);
+  }
+
+  function iniciar() {
+    pie();
+    if (C.modo === "herramienta") {
+      var a = leer();
+      if (!a || a.v !== C.version) modal(false);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
+})();
+</script>
+<!-- /INVERPRO IA -->
+</body>
+</html>

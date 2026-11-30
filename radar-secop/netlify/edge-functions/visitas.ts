@@ -6,7 +6,7 @@ import { getStore } from "@netlify/blobs";
 // la primera vez que se abre cada día (ver marca en localStorage).
 // No guarda direcciones IP, cookies ni ningún dato de la persona.
 
-const SITIOS = new Set(["radar", "veeduria", "preparar"]);
+const SITIOS = new Set(["radar", "veeduria", "preparar", "municipio"]);
 
 const json = (obj: unknown, status = 200) =>
   new Response(JSON.stringify(obj), {
