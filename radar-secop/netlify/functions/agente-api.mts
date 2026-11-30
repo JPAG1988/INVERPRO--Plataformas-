@@ -1,6 +1,6 @@
 import type { Context, Config } from "@netlify/functions";
 import { PERFIL_BASE, leerPerfil, almacen } from "./lib/perfil.mts";
-import { leerDestinos, DESTINOS_BASE, chatsDelBot, enviarTelegram, enviarCorreo, textoTelegram, htmlCorreo, correoDelInforme, type Destinos } from "./lib/avisos.mts";
+import { leerDestinos, DESTINOS_BASE, chatsDelBot, enviarTelegram, enviarCorreo, textoTelegram, htmlCorreo, correoDelInforme, correoCompacto, type Destinos } from "./lib/avisos.mts";
 import { normalizarDepartamentos } from "./lib/perfil.mts";
 
 // Lectura del informe, edición del perfil y ejecución bajo demanda.
@@ -35,7 +35,8 @@ export default async (req: Request, context: Context) => {
     const informe: any = await store.get("informe", { type: "json" }).catch(() => null);
     if (!informe) return json({ hay: false, error: "sin informe" }, 404);
     const sitio = (Netlify.env.get("URL") || "https://radar-secop.netlify.app").replace(/\/+$/, "");
-    return json({ fecha: informe.fecha, generado: informe.generado, ...correoDelInforme(informe, sitio) });
+    const compacto = new URL(req.url).searchParams.get("compacto") !== "0";
+    return json({ fecha: informe.fecha, generado: informe.generado, ...(compacto ? correoCompacto(informe, sitio) : correoDelInforme(informe, sitio)) });
   }
 
   if (req.method === "GET") {

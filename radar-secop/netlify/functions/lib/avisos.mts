@@ -141,6 +141,54 @@ export function correoDelInforme(informe: InformeMin, sitio: string) {
   return { hay, asunto, html, nuevos: nuevos.length, pronto: pronto.length };
 }
 
+
+// Versión compacta del correo (estilos en la cabecera, máximo 10 por grupo): es la que envía
+// la tarea diaria por Gmail, que debe copiar el HTML completo en cada envío.
+const CSS = `body{margin:0;background:#F2F4F0;padding:14px;font-family:Arial,sans-serif;color:#15223B}
+.c{max-width:640px;margin:0 auto;background:#fff;border:1px solid #D9DED6;border-radius:10px;padding:18px}
+h1{font-size:19px;margin:0 0 6px}h2{font-size:16px;margin:20px 0 2px}h2 span,.n{font-weight:400;color:#737E92}
+.r{font-size:14px;line-height:1.5;color:#48546B}.n{font-size:13px;line-height:1.5}
+.p{padding:12px 0;border-bottom:1px solid #D9DED6}.t{display:inline-block;background:#EAF2EC;color:#1E6B53;border-radius:4px;padding:2px 6px;margin:0 4px 4px 0;font-size:11px;font-weight:600}
+.s{background:#FFF4DB;color:#8A5A00}.e{font-size:15px;font-weight:600;line-height:1.4}.o{font-size:14px;line-height:1.5;color:#48546B;margin:3px 0}
+.v{font-size:14px;font-weight:700}.m{font-size:13px;color:#737E92}.vs{font-size:13px;line-height:1.5;color:#1E6B53;margin-top:4px}.vn{color:#8A3B2E}
+a{color:#1E6B53;font-weight:600;font-size:13px}.b{display:inline-block;background:#15223B;color:#fff!important;text-decoration:none;font-size:14px;padding:10px 16px;border-radius:8px;margin-top:16px}
+.f{font-size:12px;line-height:1.5;color:#737E92;margin-top:16px;border-top:1px solid #D9DED6;padding-top:10px}`;
+
+function tarjetaC(p: ProcesoMin) {
+  const et = (p.sondeo ? `<span class="t s">Sondeo de mercado</span>` : "") + (p.lineas || []).map((id) => `<span class="t">${esc(nombreLinea(id))}</span>`).join("");
+  return `<div class="p"><div>${et}</div><div class="e">${esc(p.entidad)}${p.mun ? ` · ${esc(p.mun)}` : ""}${p.dpto ? ` (${esc(p.dpto)})` : ""}</div>`
+    + `<div class="o">${esc(corta(p.objeto, 220))}</div><div class="v">${money(p.valor)} · ${cierra(p.dl)}</div><div class="m">${esc(p.modalidad)}</div>`
+    + (p.veredicto ? `<div class="vs${p.veredicto.startsWith("No") ? " vn" : ""}">${esc(p.veredicto)}</div>` : "")
+    + (p.url ? `<div><a href="${p.url}">Ver en SECOP</a></div>` : "") + `</div>`;
+}
+
+export function correoCompacto(informe: InformeMin, sitio: string, max = 10) {
+  const base = correoDelInforme(informe, sitio);
+  const procesos = informe.procesos || [];
+  const nuevos = procesos.filter((p) => p.nuevo).sort(porPuntos);
+  const tiene = (p: ProcesoMin, e: string) => (p.empresas || []).includes(e);
+  const grupos: Array<[string, string, ProcesoMin[]]> = [
+    ["Habittat", "Ambiental: cumplimiento, restauración, siembra, clima, fauna, circularidad y sostenibilidad.", nuevos.filter((p) => tiene(p, "Habittat") && !tiene(p, "INVERPRO"))],
+    ["INVERPRO", "Obras civiles, agua, suministros, consultoría socioambiental e IA.", nuevos.filter((p) => tiene(p, "INVERPRO") && !tiene(p, "Habittat"))],
+    ["Para las dos empresas", "Tocan líneas de Habittat y de INVERPRO.", nuevos.filter((p) => tiene(p, "Habittat") && tiene(p, "INVERPRO"))],
+    ["Otras coincidencias", "Por palabras o clasificadores del perfil.", nuevos.filter((p) => !(p.empresas || []).length)],
+  ];
+  const pronto = procesos.filter((p) => !p.nuevo && p.dl >= 0 && p.dl <= 3 && !(p.veredicto || "").startsWith("No")).sort((a, b) => a.dl - b.dl || porPuntos(a, b)).slice(0, 8);
+  const fuera = grupos.reduce((s, g) => s + Math.max(g[2].length - max, 0), 0);
+  const bloqueC = (t: string, n: string, l: ProcesoMin[]) => (l.length ? `<h2>${esc(t)} <span>(${l.length})</span></h2><div class="n">${esc(n)}</div>${l.slice(0, max).map(tarjetaC).join("")}` : "");
+  const pe = informe.porEmpresa;
+  const html = `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body><div class="c">`
+    + `<h1>Radar SECOP · Habittat e INVERPRO</h1><div class="r">${fechaLarga(informe.fecha)} · Revisé ${informe.revisados} procesos abiertos en ${esc(listaDptos(informe.departamentos || []))}. <b>${informe.candidatos} encajan</b>${pe ? ` (Habittat ${pe.Habittat}, INVERPRO ${pe.INVERPRO})` : ""} y <b>${nuevos.length} son nuevos</b>.</div>`
+    + grupos.map((g) => bloqueC(g[0], g[1], g[2])).join("")
+    + (fuera ? `<div class="n" style="margin-top:8px">Y ${fuera} más en el informe completo.</div>` : "")
+    + bloqueC("Cierran en los próximos 3 días", "Ya avisados antes; siguen abiertos.", pronto)
+    + (!base.hay ? `<div class="r" style="margin-top:12px">Hoy no hay procesos nuevos que encajen.</div>` : "")
+    + `<a class="b" href="${sitio}/agente/">Ver el informe completo</a>`
+    + `<div class="f">Agente de oportunidades de INVERPRO. Datos de SECOP II (Colombia Compra Eficiente, datos.gov.co). Se excluyen contratos directos y de prestación de servicios con personas naturales. Los veredictos son automáticos: verifica siempre en SECOP antes de decidir.</div>`
+    + `</div></body></html>`;
+  return { ...base, html };
+}
+
 export function htmlCorreo(informe: InformeMin, sitio: string, _soloNuevas: boolean) {
   return correoDelInforme(informe, sitio).html;
 }
