@@ -194,7 +194,7 @@ def CZ(z): return BZ - z * S
 def cl(y0, z0, y1, z1, st): add(f'<line x1="{CX(y0):.1f}" y1="{CZ(z0):.1f}" x2="{CX(y1):.1f}" y2="{CZ(z1):.1f}" style="{st}"/>')
 negro = "stroke:#1d2a26;stroke-width:2.4"
 fino = "stroke:#1d2a26;stroke-width:1"
-add(f'<text class="h" x="{OX}" y="{CZ(4.35)-28:.0f}">CORTE A-A · TRANSVERSAL</text>')
+add(f'<text class="h" x="{OX}" y="{CZ(4.70)-26:.0f}">CORTE A-A · TRANSVERSAL</text>')
 cl(-3.0, 0, 11.4, 0, "stroke:#8a7f6c;stroke-width:1.6")               # terreno
 add(f'<rect x="{CX(-2.4):.1f}" y="{CZ(0.45):.1f}" width="{13.2*S:.1f}" height="{0.15*S:.1f}" fill="#cbbfa9" stroke="#1d2a26" stroke-width="1"/>')
 for yy in (-2.4, 0, 4.2, 8.4, 10.8):                                    # dados / pilotes
@@ -202,19 +202,18 @@ for yy in (-2.4, 0, 4.2, 8.4, 10.8):                                    # dados 
 for yy in (-2.4, 10.8):                                                 # columnas pórtico
     add(f'<rect x="{CX(yy)-3.4:.1f}" y="{CZ(4.20):.1f}" width="6.8" height="{3.75*S:.1f}" fill="#1d2a26"/>')
 # cubierta mariposa (panel 15 cm)
-pts_sup = [(-2.4, 4.35), (4.2, 3.45), (10.8, 4.35)]
-pts_inf = [(10.8, 4.20), (4.2, 3.30), (-2.4, 4.20)]
+pts_sup = [(-2.4, 4.70), (4.2, 3.80), (10.8, 4.70)]
+pts_inf = [(10.8, 4.20), (4.2, 3.30), (-2.4, 4.20)]  # panel + correa + viga = 0.50
 poly = " ".join(f"{CX(a):.1f},{CZ(b):.1f}" for a, b in pts_sup + pts_inf)
 add(f'<polygon points="{poly}" fill="#5c665f" stroke="#1d2a26" stroke-width="1"/>')
 # muros: sur vidrio (sala), norte macizo con ventana alta; clerestorio de vidrio arriba
 for yy, tipo in ((0, "v"), (8.4, "m")):
     if tipo == "m":
-        add(f'<rect x="{CX(yy)-3.4:.1f}" y="{CZ(3.30):.1f}" width="6.8" height="{2.85*S:.1f}" fill="#1d2a26"/>')
+        add(f'<rect x="{CX(yy)-3.4:.1f}" y="{CZ(3.25):.1f}" width="6.8" height="{2.80*S:.1f}" fill="#1d2a26"/>')
     else:
-        cl(yy, 0.45, yy, 3.30, "stroke:#5e8fa8;stroke-width:3")
+        cl(yy, 0.45, yy, 3.25, "stroke:#5e8fa8;stroke-width:3")
     techo = 3.30 + 0.9 * abs(yy - 4.2) / 6.6
-    cl(yy, 3.30, yy, techo, "stroke:#5e8fa8;stroke-width:3")           # clerestorio
-cl(0, 3.30, 8.4, 3.30, "stroke:#1d2a26;stroke-width:1.2;stroke-dasharray:5 4")  # cielo / tensor
+    cl(yy, 3.25, yy, techo, "stroke:#5e8fa8;stroke-width:3")           # clerestorio
 # persona para escala
 px, pz = CX(6.9), CZ(0.45)
 add(f'<g stroke="#1d2a26" stroke-width="1.3" fill="none"><circle cx="{px:.1f}" cy="{pz-1.6*S:.1f}" r="5"/>'
@@ -228,7 +227,7 @@ for k, t in enumerate(['Ventilación cruzada: el aire fresco entra', 'por la gal
     add(f'<text class="p" x="{CX(13.6):.1f}" y="{CZ(2.6)+k*17:.1f}">{t}</text>')
 add(f'<path d="M{CX(4.2):.1f},{CZ(3.30)+4:.1f} L{CX(4.2):.1f},{CZ(0.6):.1f}" stroke="#5e8fa8" stroke-width="1.2" stroke-dasharray="2 3"/>')
 # niveles
-for z, t in ((0.45, "N +0.45 piso"), (3.30, "N +3.30 canal"), (4.35, "N +4.35 alero")):
+for z, t in ((0.45, "N +0.45 piso"), (3.25, "N +3.25 muros"), (3.80, "N +3.80 canal"), (4.70, "N +4.70 alero")):
     cl(10.8, z, 11.6, z, fino)
     add(f'<text class="ct" style="text-anchor:start" x="{CX(11.7):.1f}" y="{CZ(z)+4:.1f}">{t}</text>')
 add(f'<text class="ra" x="{CX(-1.2):.1f}" y="{CZ(-0.35):.1f}">galería 2.40</text>')

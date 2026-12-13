@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1180" viewBox="0 0 1500 1180">
+<defs>
+<pattern id="tierra" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#a89a82" stroke-width="1.2"/></pattern>
+<pattern id="concreto" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#d9d4ca"/><circle cx="3" cy="4" r="1.1" fill="#8f897d"/><circle cx="10" cy="9" r=".9" fill="#8f897d"/><path d="M7 2 l2 3 -3 0z" fill="none" stroke="#8f897d" stroke-width=".7"/></pattern>
+<pattern id="aislante" width="12" height="8" patternUnits="userSpaceOnUse"><rect width="12" height="8" fill="#f3e7b8"/><path d="M0 8 Q3 0 6 8 T12 8" fill="none" stroke="#c9a74a" stroke-width=".8"/></pattern>
+<pattern id="madera" width="16" height="6" patternUnits="userSpaceOnUse"><rect width="16" height="6" fill="#c08a58"/><path d="M0 3 Q4 1 8 3 T16 3" fill="none" stroke="#8a5a33" stroke-width=".6"/></pattern>
+<pattern id="fibro" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#cfcac0"/><circle cx="3" cy="3" r=".6" fill="#7d776c"/></pattern>
+<marker id="pt" markerWidth="6" markerHeight="6" refX="3" refY="3"><circle cx="3" cy="3" r="2.2" fill="#c4502a"/></marker>
+</defs>
+<style>
+ text{font-family:Inter,'DejaVu Sans',sans-serif;fill:#1d2a26}
+ .tit{font-size:30px;font-weight:700}
+ .sub{font-size:14px;fill:#5c665f}
+ .h{font-size:13px;font-weight:700;letter-spacing:.08em}
+ .p{font-size:12.5px;fill:#33403b}
+ .n{font-size:11px;font-weight:700;fill:#fff;text-anchor:middle}
+ .ct{font-size:11px;fill:#5c665f}
+ .lv{font-size:11px;fill:#1d2a26;font-weight:600}
+</style>
+<rect width="1500" height="1180" fill="#f6f3ec"/>
+<polygon points="70.0,1121.0 787.8,1121.0 787.8,1010.0 70.0,1010.0" fill="url(#tierra)" stroke="none" stroke-width="1.0" />
+<line x1="70.0" y1="1010.0" x2="787.8" y2="1010.0" style="stroke:#6f6656;stroke-width:1.6"/>
+<polygon points="87.8,1113.6 176.6,1113.6 176.6,1084.0 87.8,1084.0" fill="url(#concreto)" stroke="#1d2a26" stroke-width="1.0" />
+<polygon points="110.0,1084.0 154.4,1084.0 154.4,987.8 110.0,987.8" fill="url(#concreto)" stroke="#1d2a26" stroke-width="1.0" />
+<polygon points="114.4,987.8 149.9,987.8 149.9,985.6 114.4,985.6" fill="#2f3436" stroke="#1d2a26" stroke-width="1.0" />
+<line x1="120.3" y1="1039.6" x2="120.3" y2="981.9" style="stroke:#2f3436;stroke-width:1.6"/>
+<line x1="144.0" y1="1039.6" x2="144.0" y2="981.9" style="stroke:#2f3436;stroke-width:1.6"/>
+<polygon points="126.2,985.6 138.1,985.6 138.1,984.4 127.4,984.4 127.4,957.2 138.1,957.2 138.1,956.0 126.2,956.0" fill="#2f3436" stroke="#1d2a26" stroke-width="0.6" />
+<polygon points="432.6,1113.6 521.4,1113.6 521.4,1084.0 432.6,1084.0" fill="url(#concreto)" stroke="#1d2a26" stroke-width="1.0" />
+<polygon points="454.8,1084.0 499.2,1084.0 499.2,987.8 454.8,987.8" fill="url(#concreto)" stroke="#1d2a26" stroke-width="1.0" />
+<polygon points="459.2,987.8 494.8,987.8 494.8,985.6 459.2,985.6" fill="#2f3436" stroke="#1d2a26" stroke-width="1.0" />
+<line x1="465.2" y1="1039.6" x2="465.2" y2="981.9" style="stroke:#2f3436;stroke-width:1.6"/>
+<line x1="488.8" y1="1039.6" x2="488.8" y2="981.9" style="stroke:#2f3436;stroke-width:1.6"/>
+<polygon points="471.1,985.6 482.9,985.6 482.9,984.4 472.3,984.4 472.3,957.2 482.9,957.2 482.9,956.0 471.1,956.0" fill="#2f3436" stroke="#1d2a26" stroke-width="0.6" />
+<polygon points="121.8,956.0 787.8,956.0 787.8,946.4 121.8,946.4" fill="#8e9699" stroke="#1d2a26" stroke-width="0.7" />
+<polygon points="121.8,946.4 787.8,946.4 787.8,943.8 121.8,943.8" fill="url(#fibro)" stroke="#1d2a26" stroke-width="0.6" />
+<polygon points="121.8,943.8 142.5,943.8 142.5,940.4 121.8,940.4" fill="url(#madera)" stroke="#6b4a2c" stroke-width="0.5" />
+<polygon points="144.0,943.8 164.7,943.8 164.7,940.4 144.0,940.4" fill="url(#madera)" stroke="#6b4a2c" stroke-width="0.5" />
+<polygon points="166.2,943.8 186.9,943.8 186.9,940.4 166.2,940.4" fill="url(#madera)" stroke="#6b4a2c" stroke-width="0.5" />
+<polygon points="188.4,943.8 209.1,943.8 209.1,940.4 188.4,940.4" fill="url(#madera)" stroke="#6b4a2c" stroke-width="0.5" />
+<polygon points="210.6,943.8 231.3,943.8 231.3,940.4 210.6,940.4" fill="url(#madera)" stroke="#6b4a2c" stroke-width="0.5" />
+<polygon points="232.8,943.8 253.5,943.8 253.5,940.4 232.8,940.4" fill="url(#madera)" stroke="#6b4a2c" stroke-width="0.5" />
+<polygon points="255.0,943.8 275.7,943.8 275.7,940.4 255.0,940.4" fill="url(#madera)" stroke="#6b4a2c" stroke-width="0.5" />
+<polygon points="277.2,943.8 297.9,943.8 297.9,940.4 277.2,940.4" fill="url(#madera)" stroke="#6b4a2c" stroke-width="0.5" />
+<polygon points="299.4,943.8 320.1,943.8 320.1,940.4 299.4,940.4" fill="url(#madera)" stroke="#6b4a2c" stroke-width="0.5" />
+<polygon points="321.6,943.8 342.3,943.8 342.3,940.4 321.6,940.4" fill="url(#madera)" stroke="#6b4a2c" stroke-width="0.5" />
+<polygon points="343.8,943.8 364.5,943.8 364.5,940.4 343.8,940.4" fill="url(#madera)" stroke="#6b4a2c" stroke-width="0.5" />
+<polygon points="366.0,943.8 386.7,943.8 386.7,940.4 366.0,940.4" fill="url(#madera)" stroke="#6b4a2c" stroke-width="0.5" />
+<polygon points="388.2,943.8 408.9,943.8 408.9,940.4 388.2,940.4" fill="url(#madera)" stroke="#6b4a2c" stroke-width="0.5" />
+<polygon points="410.4,943.8 431.1,943.8 431.1,940.4 410.4,940.4" fill="url(#madera)" stroke="#6b4a2c" stroke-width="0.5" />
+<polygon points="432.6,943.8 453.3,943.8 453.3,940.4 432.6,940.4" fill="url(#madera)" stroke="#6b4a2c" stroke-width="0.5" />
+<polygon points="454.8,943.8 475.5,943.8 475.5,940.4 454.8,940.4" fill="url(#madera)" stroke="#6b4a2c" stroke-width="0.5" />
+<polygon points="499.2,943.8 787.8,943.8 787.8,941.6 499.2,941.6" fill="#e9e2d4" stroke="#1d2a26" stroke-width="0.5" />
+<polygon points="477.0,940.4 478.8,940.4 478.8,540.8 477.0,540.8" fill="url(#fibro)" stroke="#1d2a26" stroke-width="0.7" />
+<polygon points="478.8,940.4 496.5,940.4 496.5,540.8 478.8,540.8" fill="url(#aislante)" stroke="#1d2a26" stroke-width="0.7" />
+<polygon points="496.5,940.4 498.5,940.4 498.5,540.8 496.5,540.8" fill="#f7f6f2" stroke="#1d2a26" stroke-width="0.7" />
+<polygon points="477.0,943.8 498.5,943.8 498.5,940.4 477.0,940.4" fill="#2f3436" stroke="#1d2a26" stroke-width="0.5" />
+<line x1="478.8" y1="832.4" x2="496.5" y2="832.4" style="stroke:#2f3436;stroke-width:.8;stroke-dasharray:3 2"/>
+<line x1="478.8" y1="684.4" x2="496.5" y2="684.4" style="stroke:#2f3436;stroke-width:.8;stroke-dasharray:3 2"/>
+<polygon points="475.5,540.8 499.9,540.8 499.9,529.0 475.5,529.0" fill="#2f3436" stroke="#1d2a26" stroke-width="1.0" />
+<polygon points="485.9,529.0 490.3,529.0 490.3,439.8 485.9,439.8" fill="#bcd6e2" stroke="#5e8fa8" stroke-width="1.0" />
+<polygon points="482.9,529.0 493.3,529.0 493.3,524.6 482.9,524.6" fill="#7d868a" stroke="#1d2a26" stroke-width="0.5" />
+<polygon points="482.9,444.2 493.3,444.2 493.3,439.8 482.9,439.8" fill="#7d868a" stroke="#1d2a26" stroke-width="0.5" />
+<polygon points="121.8,940.4 144.0,940.4 144.0,419.4 121.8,419.4" fill="#2f3436" stroke="#1d2a26" stroke-width="1.0" />
+<line x1="124.0" y1="940.4" x2="124.0" y2="419.4" style="stroke:#7d868a;stroke-width:.6"/>
+<polygon points="121.8,419.4 144.0,419.4 144.0,389.8 121.8,389.8" fill="#2f3436" stroke="#1d2a26" stroke-width="1.0" />
+<polygon points="123.3,417.9 142.5,417.9 142.5,391.3 123.3,391.3" fill="#f6f3ec" stroke="none" stroke-width="1.0" />
+<polygon points="121.8,388.4 787.8,479.2 787.8,442.2 121.8,351.4" fill="#9aa2a5" stroke="#1d2a26" stroke-width="0.7" opacity=".85"/>
+<line x1="121.8" y1="386.6" x2="787.8" y2="477.4" style="stroke:#1d2a26;stroke-width:.5"/>
+<line x1="121.8" y1="353.2" x2="787.8" y2="444.0" style="stroke:#1d2a26;stroke-width:.5"/>
+<polygon points="498.5,443.0 787.8,482.5 787.8,479.2 498.5,439.8" fill="url(#madera)" stroke="#6b4a2c" stroke-width="0.6" />
+<polygon points="132.9,352.4 125.5,352.4 125.5,351.5 132.0,351.5 132.0,331.1 125.5,331.1 125.5,330.2 132.9,330.2" fill="#2f3436" stroke="#1d2a26" stroke-width="0.6" />
+<polygon points="294.5,374.4 287.1,374.4 287.1,373.6 293.6,373.6 293.6,353.1 287.1,353.1 287.1,352.2 294.5,352.2" fill="#2f3436" stroke="#1d2a26" stroke-width="0.6" />
+<polygon points="456.0,396.5 448.6,396.5 448.6,395.6 455.1,395.6 455.1,375.2 448.6,375.2 448.6,374.3 456.0,374.3" fill="#2f3436" stroke="#1d2a26" stroke-width="0.6" />
+<polygon points="617.6,418.5 610.2,418.5 610.2,417.6 616.7,417.6 616.7,397.2 610.2,397.2 610.2,396.3 617.6,396.3" fill="#2f3436" stroke="#1d2a26" stroke-width="0.6" />
+<polygon points="779.2,440.5 771.8,440.5 771.8,439.7 778.3,439.7 778.3,419.2 771.8,419.2 771.8,418.3 779.2,418.3" fill="#2f3436" stroke="#1d2a26" stroke-width="0.6" />
+<polygon points="114.4,328.2 787.8,420.0 787.8,405.2 114.4,313.4" fill="url(#aislante)" stroke="#1d2a26" stroke-width="0.9" />
+<line x1="114.4" y1="313.4" x2="787.8" y2="405.2" style="stroke:#5b6266;stroke-width:2.2"/>
+<line x1="114.4" y1="328.2" x2="787.8" y2="420.0" style="stroke:#5b6266;stroke-width:1.4"/>
+<polygon points="111.4,350.4 117.4,350.4 117.4,310.4 111.4,310.4" fill="#2f3436" stroke="#1d2a26" stroke-width="1.0" />
+<line x1="111.4" y1="350.4" x2="107.0" y2="356.3" style="stroke:#2f3436;stroke-width:1.6"/>
+<polygon points="148.4,940.4 157.3,940.4 157.3,421.0 148.4,421.0" fill="url(#madera)" stroke="#6b4a2c" stroke-width="0.6" opacity=".9"/>
+<g stroke="#1d2a26" stroke-width="1.3" fill="none"><circle cx="299.4" cy="703.6" r="16.3"/><line x1="299.4" y1="719.9" x2="299.4" y2="814.6"/><line x1="299.4" y1="814.6" x2="280.2" y2="940.4"/><line x1="299.4" y1="814.6" x2="318.6" y2="940.4"/><line x1="266.8" y1="748.0" x2="332.0" y2="748.0"/></g>
+<line x1="791.8" y1="1010.0" x2="813.8" y2="1010.0" stroke="#1d2a26" stroke-width=".8"/>
+<path d="M813.8,1010.0 l-5,-6 h10 z" fill="#1d2a26"/>
+<text class="lv" x="821.8" y="1014.0">N ±0.00 terreno</text>
+<line x1="791.8" y1="943.4" x2="813.8" y2="943.4" stroke="#1d2a26" stroke-width=".8"/>
+<path d="M813.8,943.4 l-5,-6 h10 z" fill="#1d2a26"/>
+<text class="lv" x="821.8" y="947.4">N +0.45 piso</text>
+<line x1="791.8" y1="529.0" x2="813.8" y2="529.0" stroke="#1d2a26" stroke-width=".8"/>
+<path d="M813.8,529.0 l-5,-6 h10 z" fill="#1d2a26"/>
+<text class="lv" x="821.8" y="533.0">N +3.25 remate de muro</text>
+<line x1="791.8" y1="437.2" x2="813.8" y2="437.2" stroke="#1d2a26" stroke-width=".8"/>
+<path d="M813.8,437.2 l-5,-6 h10 z" fill="#1d2a26"/>
+<text class="lv" x="821.8" y="441.2">N +3.87 clerestorio</text>
+<line x1="791.8" y1="312.9" x2="813.8" y2="312.9" stroke="#1d2a26" stroke-width=".8"/>
+<path d="M813.8,312.9 l-5,-6 h10 z" fill="#1d2a26"/>
+<text class="lv" x="821.8" y="316.9">N +4.71 alero</text>
+<line x1="121.8" y1="1131.4" x2="477.0" y2="1131.4" stroke="#5c665f" stroke-width=".8"/>
+<line x1="117.8" y1="1135.4" x2="125.8" y2="1127.4" stroke="#5c665f" stroke-width="1"/>
+<line x1="473.0" y1="1135.4" x2="481.0" y2="1127.4" stroke="#5c665f" stroke-width="1"/>
+<text class="ct" text-anchor="middle" x="299.4" y="1126.4">galería 2.40</text>
+<line x1="477.0" y1="1131.4" x2="499.2" y2="1131.4" stroke="#5c665f" stroke-width=".8"/>
+<line x1="473.0" y1="1135.4" x2="481.0" y2="1127.4" stroke="#5c665f" stroke-width="1"/>
+<line x1="495.2" y1="1135.4" x2="503.2" y2="1127.4" stroke="#5c665f" stroke-width="1"/>
+<text class="ct" text-anchor="middle" x="488.1" y="1126.4"></text>
+<text class="ct" x="506.6" y="1135.4">muro 0.15</text>
+<line x1="240.2" y1="337.9" x2="151.4" y2="247.8" stroke="#c4502a" stroke-width=".9"/>
+<circle cx="240.2" cy="337.9" r="2.6" fill="#c4502a"/>
+<circle cx="151.4" cy="247.8" r="10" fill="#c4502a"/><text class="n" x="151.4" y="251.8">1</text>
+<line x1="290.8" y1="364.1" x2="292.0" y2="262.6" stroke="#c4502a" stroke-width=".9"/>
+<circle cx="290.8" cy="364.1" r="2.6" fill="#c4502a"/>
+<circle cx="292.0" cy="262.6" r="10" fill="#c4502a"/><text class="n" x="292.0" y="266.6">2</text>
+<line x1="388.2" y1="407.0" x2="447.4" y2="270.0" stroke="#c4502a" stroke-width=".9"/>
+<circle cx="388.2" cy="407.0" r="2.6" fill="#c4502a"/>
+<circle cx="447.4" cy="270.0" r="10" fill="#c4502a"/><text class="n" x="447.4" y="274.0">3</text>
+<line x1="132.9" y1="404.6" x2="80.4" y2="410.6" stroke="#c4502a" stroke-width=".9"/>
+<circle cx="132.9" cy="404.6" r="2.6" fill="#c4502a"/>
+<circle cx="80.4" cy="410.6" r="10" fill="#c4502a"/><text class="n" x="80.4" y="414.6">4</text>
+<line x1="114.4" y1="325.2" x2="80.4" y2="307.0" stroke="#c4502a" stroke-width=".9"/>
+<circle cx="114.4" cy="325.2" r="2.6" fill="#c4502a"/>
+<circle cx="80.4" cy="307.0" r="10" fill="#c4502a"/><text class="n" x="80.4" y="311.0">5</text>
+<line x1="132.9" y1="714.0" x2="80.4" y2="625.2" stroke="#c4502a" stroke-width=".9"/>
+<circle cx="132.9" cy="714.0" r="2.6" fill="#c4502a"/>
+<circle cx="80.4" cy="625.2" r="10" fill="#c4502a"/><text class="n" x="80.4" y="629.2">6</text>
+<line x1="152.9" y1="802.8" x2="80.4" y2="743.6" stroke="#c4502a" stroke-width=".9"/>
+<circle cx="152.9" cy="802.8" r="2.6" fill="#c4502a"/>
+<circle cx="80.4" cy="743.6" r="10" fill="#c4502a"/><text class="n" x="80.4" y="747.6">7</text>
+<line x1="488.1" y1="484.6" x2="588.0" y2="425.4" stroke="#c4502a" stroke-width=".9"/>
+<circle cx="488.1" cy="484.6" r="2.6" fill="#c4502a"/>
+<circle cx="588.0" cy="425.4" r="10" fill="#c4502a"/><text class="n" x="588.0" y="429.4">8</text>
+<line x1="654.6" y1="462.8" x2="706.4" y2="484.6" stroke="#c4502a" stroke-width=".9"/>
+<circle cx="654.6" cy="462.8" r="2.6" fill="#c4502a"/>
+<circle cx="706.4" cy="484.6" r="10" fill="#c4502a"/><text class="n" x="706.4" y="488.6">9</text>
+<line x1="487.4" y1="534.9" x2="588.0" y2="573.4" stroke="#c4502a" stroke-width=".9"/>
+<circle cx="487.4" cy="534.9" r="2.6" fill="#c4502a"/>
+<circle cx="588.0" cy="573.4" r="10" fill="#c4502a"/><text class="n" x="588.0" y="577.4">10</text>
+<line x1="487.4" y1="743.6" x2="588.0" y2="684.4" stroke="#c4502a" stroke-width=".9"/>
+<circle cx="487.4" cy="743.6" r="2.6" fill="#c4502a"/>
+<circle cx="588.0" cy="684.4" r="10" fill="#c4502a"/><text class="n" x="588.0" y="688.4">11</text>
+<line x1="654.6" y1="944.9" x2="706.4" y2="869.4" stroke="#c4502a" stroke-width=".9"/>
+<circle cx="654.6" cy="944.9" r="2.6" fill="#c4502a"/>
+<circle cx="706.4" cy="869.4" r="10" fill="#c4502a"/><text class="n" x="706.4" y="873.4">12</text>
+<line x1="329.0" y1="950.8" x2="240.2" y2="862.0" stroke="#c4502a" stroke-width=".9"/>
+<circle cx="329.0" cy="950.8" r="2.6" fill="#c4502a"/>
+<circle cx="240.2" cy="862.0" r="10" fill="#c4502a"/><text class="n" x="240.2" y="866.0">13</text>
+<line x1="477.0" y1="971.5" x2="588.0" y2="1047.0" stroke="#c4502a" stroke-width=".9"/>
+<circle cx="477.0" cy="971.5" r="2.6" fill="#c4502a"/>
+<circle cx="588.0" cy="1047.0" r="10" fill="#c4502a"/><text class="n" x="588.0" y="1051.0">14</text>
+<line x1="132.2" y1="986.6" x2="240.2" y2="1061.8" stroke="#c4502a" stroke-width=".9"/>
+<circle cx="132.2" cy="986.6" r="2.6" fill="#c4502a"/>
+<circle cx="240.2" cy="1061.8" r="10" fill="#c4502a"/><text class="n" x="240.2" y="1065.8">15</text>
+<line x1="477.0" y1="1054.4" x2="588.0" y2="1091.4" stroke="#c4502a" stroke-width=".9"/>
+<circle cx="477.0" cy="1054.4" r="2.6" fill="#c4502a"/>
+<circle cx="588.0" cy="1091.4" r="10" fill="#c4502a"/><text class="n" x="588.0" y="1095.4">16</text>
+<text class="h" x="995" y="150">COMPONENTES</text>
+<circle cx="1004" cy="170" r="9" fill="#c4502a"/><text class="n" x="1004" y="174">1</text>
+<text class="p" x="1021" y="174">Panel sándwich termoacústico 100 mm: lámina prepintada y poliuretano</text>
+<circle cx="1004" cy="193" r="9" fill="#c4502a"/><text class="n" x="1004" y="197">2</text>
+<text class="p" x="1021" y="197">Correa C 150×50×2 mm cada 1.10 m</text>
+<circle cx="1004" cy="216" r="9" fill="#c4502a"/><text class="n" x="1004" y="220">3</text>
+<text class="p" x="1021" y="220">Viga inclinada IPE 220 del pórtico (en vista)</text>
+<circle cx="1004" cy="239" r="9" fill="#c4502a"/><text class="n" x="1004" y="243">4</text>
+<text class="p" x="1021" y="243">Viga de amarre tubular 200×100×3 mm</text>
+<circle cx="1004" cy="262" r="9" fill="#c4502a"/><text class="n" x="1004" y="266">5</text>
+<text class="p" x="1021" y="266">Fascia y gotero en lámina galvanizada cal. 22</text>
+<circle cx="1004" cy="285" r="9" fill="#c4502a"/><text class="n" x="1004" y="289">6</text>
+<text class="p" x="1021" y="289">Columna tubular 150×150×4 mm</text>
+<circle cx="1004" cy="308" r="9" fill="#c4502a"/><text class="n" x="1004" y="312">7</text>
+<text class="p" x="1021" y="312">Panel corredizo de listones de madera inmunizada</text>
+<circle cx="1004" cy="331" r="9" fill="#c4502a"/><text class="n" x="1004" y="335">8</text>
+<text class="p" x="1021" y="335">Clerestorio: vidrio templado 6 mm en perfil de aluminio</text>
+<circle cx="1004" cy="354" r="9" fill="#c4502a"/><text class="n" x="1004" y="358">9</text>
+<text class="p" x="1021" y="358">Cielo raso en madera machihembrada</text>
+<circle cx="1004" cy="377" r="9" fill="#c4502a"/><text class="n" x="1004" y="381">10</text>
+<text class="p" x="1021" y="381">Viga cinta: remate del muro y apoyo del clerestorio</text>
+<circle cx="1004" cy="400" r="9" fill="#c4502a"/><text class="n" x="1004" y="404">11</text>
+<text class="p" x="1021" y="404">Muro: fibrocemento 12 mm + PGC 120 + lana mineral + drywall 12.7 mm</text>
+<circle cx="1004" cy="423" r="9" fill="#c4502a"/><text class="n" x="1004" y="427">12</text>
+<text class="p" x="1021" y="427">Piso: placa de fibrocemento 17 mm y acabado; deck de madera en galería</text>
+<circle cx="1004" cy="446" r="9" fill="#c4502a"/><text class="n" x="1004" y="450">13</text>
+<text class="p" x="1021" y="450">Viguetas C 100 cada 1.20 m</text>
+<circle cx="1004" cy="469" r="9" fill="#c4502a"/><text class="n" x="1004" y="473">14</text>
+<text class="p" x="1021" y="473">Viga de piso C 200, sobre la línea de dados</text>
+<circle cx="1004" cy="492" r="9" fill="#c4502a"/><text class="n" x="1004" y="496">15</text>
+<text class="p" x="1021" y="496">Platina de anclaje 240×240×9 mm con pernos de 1/2"</text>
+<circle cx="1004" cy="515" r="9" fill="#c4502a"/><text class="n" x="1004" y="519">16</text>
+<text class="p" x="1021" y="519">Dado de concreto 30×30 y zapata 60×60</text>
+<text class="h" x="995" y="560">DETALLE · CANAL CENTRAL DE LA CUBIERTA MARIPOSA</text>
+<polygon points="1137.5,622.0 957.0,597.4 957.0,578.4 1137.5,603.0" fill="url(#aislante)" stroke="#1d2a26" stroke-width="1.0"/>
+<polygon points="1181.2,704.5 957.0,673.4 957.0,625.9 1181.2,657.0" fill="#9aa2a5" stroke="#1d2a26" stroke-width="0.7"/>
+<rect x="1076.0" y="614.2" width="9" height="28.5" fill="#2f3436"/>
+<polygon points="1232.5,622.0 1413.0,597.4 1413.0,578.4 1232.5,603.0" fill="url(#aislante)" stroke="#1d2a26" stroke-width="1.0"/>
+<polygon points="1188.8,704.5 1413.0,673.4 1413.0,625.9 1188.8,657.0" fill="#9aa2a5" stroke="#1d2a26" stroke-width="0.7"/>
+<rect x="1285.0" y="614.2" width="9" height="28.5" fill="#2f3436"/>
+<polygon points="1137.5,607.6 1147.0,638.0 1223.0,638.0 1232.5,607.6 1228.7,607.6 1220.1,635.1 1149.8,635.1 1141.3,607.6" fill="#aeb5b8" stroke="#1d2a26" stroke-width="0.8"/>
+<rect x="1180.0" y="657.0" width="10" height="47.5" fill="#2f3436"/>
+<path d="M1167.0,622.8 q18,-8 36,0" fill="none" stroke="#5e8fa8" stroke-width="2"/>
+<circle cx="1033.0" cy="598.3" r="8" fill="#5e8fa8"/><text class="n" x="1033.0" y="601.8">A</text>
+<circle cx="1004" cy="714.409090909091" r="8" fill="#5e8fa8"/><text class="n" x="1004" y="717.909090909091">A</text>
+<text class="p" x="1021" y="718.409090909091">Panel sándwich con traslapo y sello sobre el canal</text>
+<circle cx="1185.0" cy="619.0" r="8" fill="#5e8fa8"/><text class="n" x="1185.0" y="622.5">B</text>
+<circle cx="1004" cy="735.409090909091" r="8" fill="#5e8fa8"/><text class="n" x="1004" y="738.909090909091">B</text>
+<text class="p" x="1021" y="739.409090909091">Canal en lámina galvanizada cal. 20, pendiente 1% hacia el tanque</text>
+<circle cx="1289.5" cy="629.5" r="8" fill="#5e8fa8"/><text class="n" x="1289.5" y="633.0">C</text>
+<circle cx="1004" cy="756.409090909091" r="8" fill="#5e8fa8"/><text class="n" x="1004" y="759.909090909091">C</text>
+<text class="p" x="1021" y="760.409090909091">Correa C 150 a 0.55 m del eje del canal</text>
+<circle cx="1185.0" cy="681.7" r="8" fill="#5e8fa8"/><text class="n" x="1185.0" y="685.2">D</text>
+<circle cx="1004" cy="777.409090909091" r="8" fill="#5e8fa8"/><text class="n" x="1004" y="780.909090909091">D</text>
+<text class="p" x="1021" y="781.409090909091">Platina de unión de las dos vigas IPE 220</text>
+<text class="h" x="995" y="840">POR QUÉ ESTE SISTEMA</text>
+<text class="p" x="995" y="864">• Construcción en seco: se arma en semanas, con poca agua y poco escombro.</text>
+<text class="p" x="995" y="884">• Liviano: dados pequeños en lugar de placa de cimentación.</text>
+<text class="p" x="995" y="904">• Piso elevado: protege de la humedad y ventila por debajo.</text>
+<text class="p" x="995" y="924">• Muros con lana mineral y cubierta aislada: interior más fresco.</text>
+<text class="p" x="995" y="944">• Módulo de 1.20 m: aprovecha las láminas sin desperdicio.</text>
+<text class="tit" x="60" y="62">CASA CORREDOR · SECCIÓN CONSTRUCTIVA</text>
+<text class="sub" x="62" y="88">Por la fachada sur del volumen privado, de la galería al interior · Estructura metálica y construcción liviana en seco</text>
+<text class="sub" x="60" y="1166" style="font-size:11.5px">Bosquejo de anteproyecto. Perfiles y espesores indicativos: los define el diseño estructural (NSR-10) firmado por un ingeniero matriculado. Dibujo sin escala exacta.</text>
+</svg>
