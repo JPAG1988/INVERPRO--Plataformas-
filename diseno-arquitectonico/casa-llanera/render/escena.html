@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Casa Llanera · vistas</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#eef0ec;font-family:Inter,'DejaVu Sans',sans-serif}
+  canvas{display:block}
+  .et{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.92);color:#1d2a26;
+      font-size:13px;font-weight:600;padding:4px 9px;border-radius:3px;white-space:nowrap;
+      box-shadow:0 1px 3px rgba(0,0,0,.18);letter-spacing:.01em}
+  .et small{display:block;font-weight:400;color:#5c665f;font-size:11.5px}
+  .pt{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#c4502a}
+  .ld{position:absolute;height:1px;background:#c4502a;transform-origin:0 0}
+  #tit{position:absolute;left:20px;top:16px;color:#1d2a26;background:rgba(255,255,255,.85);padding:8px 12px;border-radius:3px}
+  #tit:empty{display:none}
+  #tit b{display:block;font-size:22px;letter-spacing:.02em}
+  #tit span{font-size:13px;color:#5c665f}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="tit"></div>
+<script type="module">
+import * as THREE from 'three';
+
+const q = new URLSearchParams(location.search);
+const vista = q.get('v') || 'so';
+const W = innerWidth, H = innerHeight;
+const op = q.get('op') || 'op1';
+const datos = await (await fetch(`./modelo-${op}.json`)).json();
+const L = datos.L, cx = L/2;
+
+const colores = {
+  pasto:[0x8fa86a,1,.95], grava:[0xcfc6b4,1,.9], concreto:[0xa9a59c,1,.9], acero:[0x3a4144,1,.45],
+  galvanizado:[0xaeb5b8,1,.35], tanque:[0xdfe3e4,1,.6], muro:[0xf2efe6,1,.92], muro_int:[0xf7f5ef,1,.95],
+  vidrio:[0x8fb8cc,.35,.05], gres:[0xb8673f,1,.8], marco:[0x4a3a2c,1,.6], madera_estr:[0x7a5232,1,.75],
+  teja:[0xa9532f,1,.7], teja_osc:[0x7d3a22,1,.7], madera:[0x9a6a40,1,.7], mueble:[0xe2dbcf,1,.8],
+  tela:[0xcbbfa9,1,.95], tronco:[0x6b5440,1,.9], copa:[0x6f8f52,1,.95]
+};
+const TODAS = ['terreno','piso','muros','vidrio','carpinteria','tabiques','confinamiento','galeria','correas','cubierta','tanque','mobiliario','arboles'];
+const SIN_ARB = TODAS.filter(c=>c!=='arboles');
+const zag = op === 'op2';
+const V = {
+  so:    {capas:TODAS, eye:[cx-15,-17,5.2], tg:[cx,3,1.7], fov:40,
+          tit:['Vista suroccidente','Galería llanera de 2.40 m en madera · cubierta a dos aguas en teja']},
+  ne:    {capas:TODAS, eye:[L+13,20,6.5], tg:[cx,4,1.5], fov:40,
+          tit:['Vista nororiente','Fachada de servicio, canal y tanque de aguas lluvias']},
+  aerea: {capas:TODAS, eye:[cx-12,-22,20], tg:[cx,3.5,1.2], fov:36,
+          tit:['Vista aérea','Un solo volumen bajo una cubierta simple: fácil de construir y de mantener']},
+  galeria:{capas:TODAS, eye: zag ? [8.7,-8,1.75] : [-1.6,-1.2,1.65], tg: zag ? [8.7,6,2.3] : [L,-1.6,2.2], fov: zag ? 55 : 58,
+          tit: zag ? ['El zaguán','Paso cubierto entre la zona social y las habitaciones; brisa cruzada de sur a norte']
+                   : ['La galería','Columnas y vigas de madera, piso en gres: el corredor de la casa llanera']},
+  estructura:{capas:['terreno','piso','confinamiento','galeria','correas','muros'], fantasma:['muros'], eye:[cx-14,-18,11], tg:[cx,4,1.8], fov:38,
+          tit:['Sistema estructural','Mampostería confinada: los muros cargan la cubierta; solo las correas son de acero'],
+          etiquetas:[
+            ['Columneta de concreto 15×20',[3.6,0.07,1.6],[-230,90]],
+            ['Viga de amarre 15×20',[cx-3,0.07,3.35],[-120,-170]],
+            ['Viga cinta inclinada en culata',[L-0.07,1.6,3.6],[170,-70]],
+            ['Correas C 150 (única pieza de acero)',[L+0.3,6.5,3.2],[180,-20]],
+            ['Columna y vigas de madera',[L-0.07,-2.33,1.8],[60,150]],
+            ['Placa de piso sobre relleno',[cx,-2.4,0.2],[120,110]]]},
+  explotada:{capas:['terreno','piso','muros','vidrio','carpinteria','confinamiento','galeria','correas','cubierta'], eye:[cx-17,-26,15], tg:[cx+1.5,3.5,4.2], fov:38,
+          explota:{piso:0, muros:1.4, vidrio:1.4, carpinteria:1.4, confinamiento:2.8, galeria:2.8, correas:4.8, cubierta:7.0},
+          tit:['Axonometría explotada','Capas del sistema constructivo, del piso a la cubierta'],
+          etiquetas:[
+            ['5 · Teja termoacústica a dos aguas',[L+0.6,-2.8,3.75+7.0],[160,-10]],
+            ['4 · Correas C 150 sobre los muros',[L+0.6,-1.5,3.9+4.8],[160,0]],
+            ['3 · Columnetas, vigas de amarre y galería en madera',[L,-2.4,3.0+2.8],[160,0]],
+            ['2 · Muros en bloque de 15 cm',[L,0.07,2.6+1.4],[160,0]],
+            ['1 · Placa sobre relleno compactado',[L,-2.4,0.4],[160,10]]]},
+  corte: {capas:SIN_ARB.filter(c=>c!=='mobiliario'), eye:[(zag?5.4:6.0)-7.0,3.0,2.4], tg:[L,3.0,2.2], fov:62, corte: zag?5.4:6.0,
+          tit:['Corte en perspectiva','Por la sala: galería, muro portante, cubierta a dos aguas y canal norte']},
+  f_sur:   {capas:SIN_ARB, orto:{dir:[0,-1,0], w:L+7, cz:2.4}, tit:['Fachada sur','']},
+  f_norte: {capas:SIN_ARB, orto:{dir:[0,1,0], w:L+7, cz:2.4}, tit:['Fachada norte','']},
+  f_oriente:{capas:SIN_ARB, orto:{dir:[1,0,0], w:L+7, cz:2.4}, tit:['Fachada oriente','']},
+  f_occidente:{capas:SIN_ARB, orto:{dir:[-1,0,0], w:L+7, cz:2.4}, tit:['Fachada occidente','']},
+};
+const cfg = V[vista];
+document.getElementById('tit').innerHTML = q.get('sintitulo') ? '' : `<b>${cfg.tit[0]}</b><span>${cfg.tit[1]}</span>`;
+
+// ------------------------------------------------------------------ escena
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(devicePixelRatio);
+renderer.setSize(W, H);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = cfg.interior ? 1.25 : 1.05;
+renderer.localClippingEnabled = true;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(cfg.orto ? 0xf6f3ec : 0xdfe7ea);
+if (!cfg.orto) scene.fog = new THREE.Fog(0xdfe7ea, 60, 140);
+
+const hemi = new THREE.HemisphereLight(0xeaf2ff, 0x8a7f6c, cfg.interior ? 1.6 : 1.1);
+hemi.up.set(0,0,1); hemi.position.set(0,0,1);
+scene.add(hemi);
+if (cfg.interior || cfg.corte !== undefined || vista==='galeria'){ scene.add(new THREE.AmbientLight(0xfff4e6, .9)); const pl = new THREE.PointLight(0xfff0dc, 7, 14, 1.5); pl.position.set(cx, 3.0, 3.0); scene.add(pl); }
+const sol = new THREE.DirectionalLight(0xfff1dc, 2.6);
+sol.position.set(-24, -30, 34);
+sol.target.position.set(cx, 3, 0);
+sol.castShadow = true;
+sol.shadow.mapSize.set(4096, 4096);
+const sc = sol.shadow.camera; sc.left = -32; sc.right = 32; sc.top = 32; sc.bottom = -32; sc.near = 1; sc.far = 120;
+sol.shadow.bias = -0.0004; sol.shadow.normalBias = 0.02;
+scene.add(sol, sol.target);
+
+const plano = cfg.corte !== undefined ? [new THREE.Plane(new THREE.Vector3(1,0,0), -cfg.corte)] : [];
+const mats = {};
+const fant = new Set(cfg.fantasma||[]);
+function material(nombre, capa){
+  const k = nombre + (capa==='terreno' ? '_t' : '') + (fant.has(capa)?'_f':'');
+  if (mats[k]) return mats[k];
+  let [c, op, ro] = colores[nombre] || [0xff00ff,1,.8];
+  if (fant.has(capa)) op = .18;
+  const m = new THREE.MeshStandardMaterial({color:c, roughness:ro, metalness: nombre.startsWith('acero')||nombre==='galvanizado' ? .35 : 0,
+    transparent: op < 1, opacity: op, depthWrite: op >= 1,
+    clippingPlanes: capa==='terreno' ? [] : plano, side: THREE.FrontSide});
+  return mats[k] = m;
+}
+const capaCorte = new THREE.MeshBasicMaterial({color:0x2b2f2e, side:THREE.BackSide, clippingPlanes:plano});
+const lineaMat = new THREE.LineBasicMaterial({color:0x1d2a26, transparent:true, opacity: cfg.orto ? .55 : .28, clippingPlanes:plano});
+
+function geomHexa(p){
+  const g = new THREE.BufferGeometry();
+  const caras = [[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
+  const pos = [];
+  for (const f of caras){ const [a,b,c,d] = f.map(i=>p[i]); pos.push(...a,...b,...c, ...a,...c,...d); }
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
+  g.computeVertexNormals();
+  return g;
+}
+const visibles = new Set(cfg.capas);
+for (const pz of datos.piezas){
+  if (!visibles.has(pz.capa)) continue;
+  let g, pos;
+  if (pz.t === 'box'){
+    const s = [pz.b[0]-pz.a[0], pz.b[1]-pz.a[1], pz.b[2]-pz.a[2]];
+    g = new THREE.BoxGeometry(...s);
+    pos = [(pz.a[0]+pz.b[0])/2, (pz.a[1]+pz.b[1])/2, (pz.a[2]+pz.b[2])/2];
+  } else { g = geomHexa(pz.p); pos = [0,0,0]; }
+  if (pz.mat === 'copa'){ const r = (pz.b[0]-pz.a[0])/2; g = new THREE.IcosahedronGeometry(r, 1); g.scale(1,1,.82); }
+  if (pz.mat === 'tronco'){ g = new THREE.CylinderGeometry(.12,.16,pz.b[2]-pz.a[2],8); g.rotateX(Math.PI/2); }
+  const dz = cfg.explota ? (cfg.explota[pz.capa] || 0) : 0;
+  const mesh = new THREE.Mesh(g, material(pz.mat, pz.capa));
+  mesh.position.set(pos[0], pos[1], pos[2] + dz);
+  const transparente = (colores[pz.mat]||[0,1])[1] < 1 || fant.has(pz.capa);
+  mesh.castShadow = !transparente && pz.capa !== 'terreno';
+  mesh.receiveShadow = true;
+  scene.add(mesh);
+  if (plano.length && pz.capa !== 'terreno' && !transparente){
+    const tapa = new THREE.Mesh(g, capaCorte); tapa.position.copy(mesh.position); scene.add(tapa);
+  }
+  if (pz.capa !== 'terreno' && pz.capa !== 'arboles' && pz.mat !== 'vidrio'){
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), lineaMat);
+    e.position.copy(mesh.position); scene.add(e);
+  }
+}
+
+// ------------------------------------------------------------------ cámara
+let cam;
+if (cfg.orto){
+  const d = cfg.orto.dir, w = cfg.orto.w, h = w * H / W;
+  cam = new THREE.OrthographicCamera(-w/2, w/2, h/2, -h/2, 0.1, 200);
+  const c = [cx, 3.2, cfg.orto.cz];
+  cam.up.set(0,0,1);
+  cam.position.set(c[0] + d[0]*60, c[1] + d[1]*60, c[2]);
+  cam.lookAt(c[0], c[1], c[2]);
+  scene.remove(sol); const s2 = sol.clone(); s2.position.set(c[0]+d[0]*30-12, c[1]+d[1]*30-10, 30); s2.target = sol.target; scene.add(s2);
+} else {
+  cam = new THREE.PerspectiveCamera(cfg.fov, W/H, 0.1, 400);
+  cam.up.set(0,0,1);
+  cam.position.set(...cfg.eye);
+  cam.lookAt(...cfg.tg);
+}
+renderer.render(scene, cam);
+
+// ------------------------------------------------------------------ etiquetas
+function aPantalla(p){
+  const v = new THREE.Vector3(...p).project(cam);
+  return [(v.x+1)/2*W, (1-v.y)/2*H];
+}
+for (const [txt, ancla, pos] of (cfg.etiquetas||[])){
+  const [ax, ay] = aPantalla(ancla), tx = ax + pos[0], ty = ay + pos[1];
+  const ld = document.createElement('div'); ld.className = 'ld';
+  const L = Math.hypot(tx-ax, ty-ay); ld.style.width = L+'px'; ld.style.left = ax+'px'; ld.style.top = ay+'px';
+  ld.style.transform = `rotate(${Math.atan2(ty-ay, tx-ax)}rad)`; document.body.appendChild(ld);
+  const pt = document.createElement('div'); pt.className = 'pt'; pt.style.left = ax+'px'; pt.style.top = ay+'px'; document.body.appendChild(pt);
+  const et = document.createElement('div'); et.className = 'et'; et.textContent = txt; et.style.left = tx+'px'; et.style.top = ty+'px'; document.body.appendChild(et);
+}
+window.LISTO = true;
+</script>
+</body>
+</html>

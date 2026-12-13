@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1180" viewBox="0 0 1500 1180">
+<style>
+ text{font-family:Inter,'DejaVu Sans',sans-serif;fill:#1d2a26;white-space:pre}
+ .fondo{fill:#f6f3ec}
+ .gal{fill:#ead2bf;stroke:none}
+ .vol{fill:#ffffff;stroke:none}
+ .zag{fill:#f0dccb;stroke:none}
+ .cub{fill:none;stroke:#8a7f6c;stroke-width:1.2;stroke-dasharray:8 5}
+ .cumb{stroke:#a9532f;stroke-width:1.2;stroke-dasharray:14 4 3 4}
+ .m{stroke:#1d2a26;stroke-width:7.2;stroke-linecap:square}
+ .v{stroke:#5e8fa8;stroke-width:2.2}
+ .i{stroke:#1d2a26;stroke-width:4.4;stroke-linecap:butt}
+ .col{fill:#7a5232}
+ .mob{fill:none;stroke:#9a9384;stroke-width:1.1}
+ .rn{font-size:12.5px;font-weight:600;text-anchor:middle;letter-spacing:.02em}
+ .ra{font-size:11px;text-anchor:middle;fill:#5c665f}
+ .cota{stroke:#5c665f;stroke-width:.9}
+ .ct{font-size:11px;fill:#5c665f;text-anchor:middle}
+ .tit{font-size:30px;font-weight:700;letter-spacing:.01em}
+ .sub{font-size:14px;fill:#5c665f}
+ .h{font-size:13px;font-weight:700;letter-spacing:.08em}
+ .p{font-size:12.5px;fill:#33403b}
+ .zona{font-size:11px;fill:#8a5a3a;text-anchor:middle;letter-spacing:.12em;font-weight:600}
+</style>
+<rect class="fondo" width="1500" height="1180"/>
+<rect class="gal" x="88.8" y="573.6" width="748.8" height="115.2"/>
+<rect class="vol" x="88.8" y="170.4" width="748.8" height="403.2"/>
+<rect class="cub" x="60.0" y="132.0" width="806.4" height="576.0"/>
+<line class="cumb" x1="60.0" y1="429.6" x2="866.4" y2="429.6"/>
+<rect class="mob" x="96.0" y="372.0" width="28.8" height="172.8"/>
+<rect class="mob" x="165.6" y="391.2" width="43.2" height="105.6"/>
+<rect class="mob" x="300.0" y="271.2" width="76.8" height="67.2"/>
+<rect class="mob" x="338.4" y="501.6" width="115.2" height="43.2"/>
+<rect class="mob" x="362.4" y="444.0" width="67.2" height="33.6"/>
+<rect class="mob" x="540.0" y="463.2" width="76.8" height="96.0"/>
+<rect class="mob" x="540.0" y="180.0" width="76.8" height="96.0"/>
+<rect class="mob" x="708.0" y="458.4" width="86.4" height="100.8"/>
+<line class="m" x1="88.8" y1="570.0" x2="132.0" y2="570.0"/>
+<line class="v" x1="132.0" y1="572.4" x2="218.4" y2="572.4"/>
+<line class="v" x1="132.0" y1="567.6" x2="218.4" y2="567.6"/>
+<line class="m" x1="218.4" y1="570.0" x2="290.4" y2="570.0"/>
+<line class="v" x1="290.4" y1="572.4" x2="463.2" y2="572.4"/>
+<line class="v" x1="290.4" y1="567.6" x2="463.2" y2="567.6"/>
+<line class="v" x1="290.4" y1="573.4" x2="290.4" y2="566.6"/>
+<line class="v" x1="463.2" y1="573.4" x2="463.2" y2="566.6"/>
+<line class="m" x1="463.2" y1="570.0" x2="535.2" y2="570.0"/>
+<line class="v" x1="535.2" y1="572.4" x2="621.6" y2="572.4"/>
+<line class="v" x1="535.2" y1="567.6" x2="621.6" y2="567.6"/>
+<line class="v" x1="535.2" y1="573.4" x2="535.2" y2="566.6"/>
+<line class="v" x1="621.6" y1="573.4" x2="621.6" y2="566.6"/>
+<line class="m" x1="621.6" y1="570.0" x2="708.0" y2="570.0"/>
+<line class="v" x1="708.0" y1="572.4" x2="794.4" y2="572.4"/>
+<line class="v" x1="708.0" y1="567.6" x2="794.4" y2="567.6"/>
+<line class="m" x1="794.4" y1="570.0" x2="837.6" y2="570.0"/>
+<line class="m" x1="88.8" y1="174.0" x2="108.0" y2="174.0"/>
+<line class="v" x1="108.0" y1="176.4" x2="146.4" y2="176.4"/>
+<line class="v" x1="108.0" y1="171.6" x2="146.4" y2="171.6"/>
+<line class="v" x1="108.0" y1="177.4" x2="108.0" y2="170.6"/>
+<line class="v" x1="146.4" y1="177.4" x2="146.4" y2="170.6"/>
+<line class="m" x1="146.4" y1="174.0" x2="199.2" y2="174.0"/>
+<line class="v" x1="199.2" y1="176.4" x2="237.6" y2="176.4"/>
+<line class="v" x1="199.2" y1="171.6" x2="237.6" y2="171.6"/>
+<line class="m" x1="237.6" y1="174.0" x2="319.2" y2="174.0"/>
+<line class="v" x1="319.2" y1="176.4" x2="434.4" y2="176.4"/>
+<line class="v" x1="319.2" y1="171.6" x2="434.4" y2="171.6"/>
+<line class="v" x1="319.2" y1="177.4" x2="319.2" y2="170.6"/>
+<line class="v" x1="434.4" y1="177.4" x2="434.4" y2="170.6"/>
+<line class="m" x1="434.4" y1="174.0" x2="535.2" y2="174.0"/>
+<line class="v" x1="535.2" y1="176.4" x2="621.6" y2="176.4"/>
+<line class="v" x1="535.2" y1="171.6" x2="621.6" y2="171.6"/>
+<line class="m" x1="621.6" y1="174.0" x2="679.2" y2="174.0"/>
+<line class="v" x1="679.2" y1="176.4" x2="722.4" y2="176.4"/>
+<line class="v" x1="679.2" y1="171.6" x2="722.4" y2="171.6"/>
+<line class="m" x1="722.4" y1="174.0" x2="775.2" y2="174.0"/>
+<line class="v" x1="775.2" y1="176.4" x2="818.4" y2="176.4"/>
+<line class="v" x1="775.2" y1="171.6" x2="818.4" y2="171.6"/>
+<line class="m" x1="818.4" y1="174.0" x2="837.6" y2="174.0"/>
+<line class="m" x1="92.4" y1="573.6" x2="92.4" y2="170.4"/>
+<line class="m" x1="261.6" y1="573.6" x2="261.6" y2="559.2"/>
+<line class="m" x1="261.6" y1="328.8" x2="261.6" y2="170.4"/>
+<line class="m" x1="492.0" y1="573.6" x2="492.0" y2="393.6"/>
+<line class="m" x1="492.0" y1="350.4" x2="492.0" y2="170.4"/>
+<line class="m" x1="664.8" y1="573.6" x2="664.8" y2="393.6"/>
+<line class="m" x1="664.8" y1="350.4" x2="664.8" y2="170.4"/>
+<line class="m" x1="834.0" y1="573.6" x2="834.0" y2="525.6"/>
+<line class="v" x1="831.6" y1="525.6" x2="831.6" y2="448.8"/>
+<line class="v" x1="836.4" y1="525.6" x2="836.4" y2="448.8"/>
+<line class="m" x1="834.0" y1="448.8" x2="834.0" y2="170.4"/>
+<line class="i" x1="96.0" y1="314.4" x2="112.8" y2="314.4"/>
+<line class="i" x1="151.2" y1="314.4" x2="199.2" y2="314.4"/>
+<line class="i" x1="232.8" y1="314.4" x2="258.0" y2="314.4"/>
+<line class="i" x1="175.2" y1="312.0" x2="175.2" y2="177.6"/>
+<line class="i" x1="495.6" y1="400.8" x2="607.2" y2="400.8"/>
+<line class="i" x1="650.4" y1="400.8" x2="661.2" y2="400.8"/>
+<line class="i" x1="495.6" y1="343.2" x2="520.8" y2="343.2"/>
+<line class="i" x1="564.0" y1="343.2" x2="661.2" y2="343.2"/>
+<line class="i" x1="668.4" y1="400.8" x2="684.0" y2="400.8"/>
+<line class="i" x1="727.2" y1="400.8" x2="770.4" y2="400.8"/>
+<line class="i" x1="813.6" y1="400.8" x2="830.4" y2="400.8"/>
+<line class="i" x1="736.8" y1="398.4" x2="736.8" y2="345.6"/>
+<line class="i" x1="668.4" y1="343.2" x2="679.2" y2="343.2"/>
+<line class="i" x1="722.4" y1="343.2" x2="780.0" y2="343.2"/>
+<line class="i" x1="818.4" y1="343.2" x2="830.4" y2="343.2"/>
+<line class="i" x1="736.8" y1="340.8" x2="736.8" y2="177.6"/>
+<rect class="col" x="88.8" y="681.6" width="7.2" height="7.2"/>
+<rect class="col" x="258.0" y="681.6" width="7.2" height="7.2"/>
+<rect class="col" x="488.4" y="681.6" width="7.2" height="7.2"/>
+<rect class="col" x="661.2" y="681.6" width="7.2" height="7.2"/>
+<rect class="col" x="830.4" y="681.6" width="7.2" height="7.2"/>
+<text class="rn" x="175.2" y="349.8">COCINA</text>
+<text class="ra" x="175.2" y="364.8">19.4 m²</text>
+<text class="rn" x="132.0" y="239.4">ROPAS</text>
+<text class="ra" x="132.0" y="254.4">5.4 m²</text>
+<text class="rn" x="218.4" y="239.4">BAÑO</text>
+<text class="ra" x="218.4" y="254.4">5.4 m²</text>
+<text class="rn" x="376.8" y="397.8">SALA · COMEDOR</text>
+<text class="ra" x="376.8" y="412.8">40.3 m²</text>
+<text class="rn" x="578.4" y="431.4">HAB. 3</text>
+<text class="ra" x="578.4" y="446.4">13.0 m²</text>
+<text class="ra" x="614.4" y="376.0">HALL</text>
+<text class="rn" x="578.4" y="301.8">HAB. 2</text>
+<text class="ra" x="578.4" y="316.8">13.0 m²</text>
+<text class="rn" x="751.2" y="431.4">SUITE</text>
+<text class="ra" x="751.2" y="446.4">13.0 m²</text>
+<text class="ra" x="787.2" y="376.0">VESTIER</text>
+<text class="rn" x="700.8" y="253.8">BAÑO 2</text>
+<text class="ra" x="700.8" y="268.8">5.4 m²</text>
+<text class="rn" x="787.2" y="253.8">BAÑO SUITE</text>
+<text class="ra" x="787.2" y="268.8">7.6 m²</text>
+<text class="zona" x="463.2" y="638.4">GALERÍA SUR · 37.4 m² · PISO EN GRES</text>
+<text class="zona" x="463.2" y="144.0">ALERO NORTE · CANAL A TANQUE DE AGUAS LLUVIAS</text>
+<line class="cota" x1="88.8" y1="729.6" x2="261.6" y2="729.6"/>
+<line class="cota" x1="88.8" y1="736.8" x2="88.8" y2="722.4"/>
+<line class="cota" x1="261.6" y1="736.8" x2="261.6" y2="722.4"/>
+<text class="ct" x="175.2" y="724.6">3.60</text>
+<line class="cota" x1="261.6" y1="729.6" x2="492.0" y2="729.6"/>
+<line class="cota" x1="261.6" y1="736.8" x2="261.6" y2="722.4"/>
+<line class="cota" x1="492.0" y1="736.8" x2="492.0" y2="722.4"/>
+<text class="ct" x="376.8" y="724.6">4.80</text>
+<line class="cota" x1="492.0" y1="729.6" x2="664.8" y2="729.6"/>
+<line class="cota" x1="492.0" y1="736.8" x2="492.0" y2="722.4"/>
+<line class="cota" x1="664.8" y1="736.8" x2="664.8" y2="722.4"/>
+<text class="ct" x="578.4" y="724.6">3.60</text>
+<line class="cota" x1="664.8" y1="729.6" x2="837.6" y2="729.6"/>
+<line class="cota" x1="664.8" y1="736.8" x2="664.8" y2="722.4"/>
+<line class="cota" x1="837.6" y1="736.8" x2="837.6" y2="722.4"/>
+<text class="ct" x="751.2" y="724.6">3.60</text>
+<line class="cota" x1="88.8" y1="763.2" x2="837.6" y2="763.2"/>
+<line class="cota" x1="88.8" y1="770.4" x2="88.8" y2="756.0"/>
+<line class="cota" x1="837.6" y1="770.4" x2="837.6" y2="756.0"/>
+<text class="ct" x="463.2" y="758.2">15.60</text>
+<line class="cota" x1="888.0" y1="573.6" x2="888.0" y2="170.4"/>
+<line class="cota" x1="880.8" y1="573.6" x2="895.2" y2="573.6"/>
+<line class="cota" x1="880.8" y1="170.4" x2="895.2" y2="170.4"/>
+<text class="ct" transform="rotate(-90 882.0 372.0)" x="882.0" y="372.0">8.40</text>
+<line class="cota" x1="888.0" y1="688.8" x2="888.0" y2="573.6"/>
+<line class="cota" x1="880.8" y1="688.8" x2="895.2" y2="688.8"/>
+<line class="cota" x1="880.8" y1="573.6" x2="895.2" y2="573.6"/>
+<text class="ct" transform="rotate(-90 882.0 631.2)" x="882.0" y="631.2">2.40</text>
+<g transform="translate(1420,1092)"><circle r="17" fill="none" stroke="#1d2a26" stroke-width="1.2"/><path d="M0,-14 L6,8 L0,4 L-6,8 Z" fill="#1d2a26"/><text y="-21" class="ct" style="font-weight:700;fill:#1d2a26">N</text></g>
+<text class="h" x="376.8" y="704.0" style="text-anchor:middle">A</text>
+<text class="h" x="376.8" y="126.0" style="text-anchor:middle">A</text>
+<line x1="688" y1="770" x2="718" y2="770" class="cumb"/><text class="ra" style="text-anchor:start" x="724" y="774">cumbrera</text>
+<line x1="788" y1="770" x2="818" y2="770" class="cub"/><text class="ra" style="text-anchor:start" x="824" y="774">alero</text>
+<text class="h" x="60" y="850">CORTE A-A · TRANSVERSAL POR LA SALA</text>
+<line x1="31.2" y1="1098.0" x2="732.0" y2="1098.0" style="stroke:#8a7f6c;stroke-width:1.6"/>
+<polygon points="201.6,1078.8 201.6,923.4 338.4,889.2 590.4,952.2 590.4,1078.8" style="fill:#efe9dd;stroke:#9a9384;stroke-width:1"/>
+<polygon points="79.2,1098.0 597.6,1098.0 597.6,1078.8 79.2,1078.8" style="fill:#cbbfa9;stroke:#1d2a26;stroke-width:1"/>
+<polygon points="186.0,1119.6 210.0,1119.6 210.0,1105.2 186.0,1105.2" style="fill:#8a7f6c"/>
+<polygon points="582.0,1119.6 606.0,1119.6 606.0,1105.2 582.0,1105.2" style="fill:#8a7f6c"/>
+<polygon points="194.4,968.4 201.6,968.4 201.6,924.3 194.4,924.3" style="fill:#1d2a26"/>
+<line x1="198.0" y1="1078.8" x2="198.0" y2="968.4" style="stroke:#5e8fa8;stroke-width:3"/>
+<polygon points="590.4,968.4 597.6,968.4 597.6,953.1 590.4,953.1" style="fill:#1d2a26"/>
+<line x1="594.0" y1="1078.8" x2="594.0" y2="968.4" style="stroke:#5e8fa8;stroke-width:3"/>
+<polygon points="60.0,949.2 338.4,879.6 636.0,954.0 636.0,963.6 338.4,889.2 60.0,958.8" style="fill:#a9532f;stroke:#1d2a26;stroke-width:1"/>
+<polygon points="79.2,1078.8 86.4,1078.8 86.4,963.6 79.2,963.6" style="fill:#7a5232"/>
+<polygon points="79.2,963.6 86.4,963.6 86.4,954.0 79.2,954.0" style="fill:#4a3a2c"/>
+<polygon points="79.2,961.2 194.4,932.4 194.4,925.2 79.2,954.0" style="fill:#7a5232"/>
+<polygon points="636.0,962.2 643.2,962.2 643.2,955.4 636.0,955.4" style="fill:#aeb5b8;stroke:#1d2a26;stroke-width:.8"/>
+<g stroke="#1d2a26" stroke-width="1.3" fill="none"><circle cx="410.4" cy="1002.0" r="5"/><line x1="410.4" y1="1007.8" x2="410.4" y2="1038.0"/><line x1="410.4" y1="1038.0" x2="403.4" y2="1078.8"/><line x1="410.4" y1="1038.0" x2="417.4" y2="1078.8"/><line x1="401.4" y1="1018.8" x2="419.4" y2="1018.8"/></g>
+<defs><marker id="fl" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#5e8fa8"/></marker></defs>
+<path d="M98.4,1026.0 C290.4,1040.4 434.4,982.8 655.2,1021.2" fill="none" stroke="#5e8fa8" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#fl)"/>
+<line x1="655.2" y1="1078.8" x2="684.0" y2="1078.8" style="stroke:#1d2a26;stroke-width:1"/>
+<text class="ct" style="text-anchor:start" x="688.8" y="1082.8">N +0.40 piso terminado</text>
+<line x1="655.2" y1="968.4" x2="684.0" y2="968.4" style="stroke:#1d2a26;stroke-width:1"/>
+<text class="ct" style="text-anchor:start" x="688.8" y="972.4">N +2.70 dintel</text>
+<line x1="655.2" y1="925.2" x2="684.0" y2="925.2" style="stroke:#1d2a26;stroke-width:1"/>
+<text class="ct" style="text-anchor:start" x="688.8" y="929.2">N +3.60 remate muro sur</text>
+<line x1="655.2" y1="954.0" x2="684.0" y2="954.0" style="stroke:#1d2a26;stroke-width:1"/>
+<text class="ct" style="text-anchor:start" x="688.8" y="958.0">N +3.00 remate muro norte</text>
+<line x1="655.2" y1="879.6" x2="684.0" y2="879.6" style="stroke:#1d2a26;stroke-width:1"/>
+<text class="ct" style="text-anchor:start" x="688.8" y="883.6">N +4.55 cumbrera</text>
+<text class="ra" x="136.8" y="1134.0">galería 2.40</text>
+<text class="ra" x="396.0" y="1134.0">casa 8.40 · una crujía, sin columnas interiores</text>
+<text class="ra" x="136.8" y="980">libre 2.40</text>
+<text class="h" x="1085" y="150" style="">CONCEPTO</text>
+<text class="p" x="1085" y="174" style="">Un rectángulo de 8.40 × 15.60 m bajo una cubierta</text>
+<text class="p" x="1085" y="192" style="">a dos aguas, con una galería de 2.40 m al sur: la</text>
+<text class="p" x="1085" y="210" style="">casa llanera de siempre, hecha con lo que sabe</text>
+<text class="p" x="1085" y="228" style="">hacer cualquier maestro de Yopal. Muros de</text>
+<text class="p" x="1085" y="246" style="">bloque que cargan el techo, una sola altura de</text>
+<text class="p" x="1085" y="264" style="">cubierta y ningún pórtico metálico.</text>
+<text class="h" x="1085" y="298" style="">CUADRO DE ÁREAS</text>
+<text class="p" style="font-weight:700;" x="1085" y="320">Área construida cerrada</text><text class="p" style="font-weight:700;text-anchor:end" x="1460" y="320">131.0 m²</text>
+<line x1="1085" y1="326" x2="1460" y2="326" stroke="#d8d0c2" stroke-width=".8"/>
+<text class="p" style="" x="1085" y="342">Galería sur cubierta</text><text class="p" style="text-anchor:end" x="1460" y="342">37.4 m²</text>
+<line x1="1085" y1="348" x2="1460" y2="348" stroke="#d8d0c2" stroke-width=".8"/>
+<text class="p" style="" x="1085" y="364">Cubierta (en pendiente)</text><text class="p" style="text-anchor:end" x="1460" y="364">207.8 m²</text>
+<line x1="1085" y1="370" x2="1460" y2="370" stroke="#d8d0c2" stroke-width=".8"/>
+<text class="p" style="" x="1085" y="386">Muro exterior (perímetro)</text><text class="p" style="text-anchor:end" x="1460" y="386">48.0 m</text>
+<line x1="1085" y1="392" x2="1460" y2="392" stroke="#d8d0c2" stroke-width=".8"/>
+<text class="p" style="" x="1085" y="408">Acero: solo correas C 150</text><text class="p" style="text-anchor:end" x="1460" y="408">≈ 1.1 t</text>
+<line x1="1085" y1="414" x2="1460" y2="414" stroke="#d8d0c2" stroke-width=".8"/>
+<text class="p" x="1085" y="434" style="">Cerrado: 131 m² × $2.000.000 ≈ $262 M</text>
+<text class="p" x="1085" y="452" style="">Galería: 37 m² a ~50 % ≈ $37 M (estimado)</text>
+<text class="p" x="1085" y="470" style="fill:#8a7f6c">Cifras de referencia: validar con un maestro local.</text>
+<text class="h" x="1085" y="500" style="">SISTEMA CONSTRUCTIVO</text>
+<text class="p" x="1085" y="522" style="">• Cimiento corrido y viga de cimentación.</text>
+<text class="p" x="1085" y="540" style="">• Placa de contrapiso sobre relleno compactado,</text>
+<text class="p" x="1085" y="558" style="">   piso en gres o tablón.</text>
+<text class="p" x="1085" y="576" style="">• Muros en bloque de 15 cm confinados con</text>
+<text class="p" x="1085" y="594" style="">   columnetas y vigas de amarre (NSR-10, título E).</text>
+<text class="p" x="1085" y="612" style="">• Correas C 150 apoyadas en culatas y muros</text>
+<text class="p" x="1085" y="630" style="">   portantes cada 3.60–4.80 m. Sin pórticos.</text>
+<text class="p" x="1085" y="648" style="">• Teja termoacústica a dos aguas, pendiente 25 %.</text>
+<text class="p" x="1085" y="666" style="">• Galería en madera inmunizada sobre pedestales.</text>
+<text class="h" x="1085" y="700" style="">CLAVES DE FUNCIONALIDAD</text>
+<text class="p" x="1085" y="722" style="">• Hab. 3 con puerta propia a la galería: huésped</text>
+<text class="p" x="1085" y="740" style="">   o arriendo independiente.</text>
+<text class="p" x="1085" y="758" style="">• Cocina y servicios al occidente: frenan el sol</text>
+<text class="p" x="1085" y="776" style="">   de la tarde y agrupan la plomería.</text>
+<text class="p" x="1085" y="794" style="">• Sala-comedor de 4.80 m, abierta a galería y</text>
+<text class="p" x="1085" y="812" style="">   al patio norte: ventilación cruzada.</text>
+<text class="p" x="1085" y="830" style="">• Suite con vestier de paso y baño propio.</text>
+<text class="tit" x="60" y="62">CASA LLANERA · OPCIÓN 1</text>
+<text class="sub" x="62" y="90">Casa llanera compacta · Casa campestre de un piso en mampostería confinada · 131 m² · un solo volumen bajo cubierta a dos aguas · Nuevo Horizonte, Yopal</text>
+<rect x="1085.0" y="1100.0" width="48" height="6" fill="#1d2a26" stroke="#1d2a26" stroke-width=".8"/>
+<rect x="1133.0" y="1100.0" width="48" height="6" fill="#f6f3ec" stroke="#1d2a26" stroke-width=".8"/>
+<rect x="1181.0" y="1100.0" width="48" height="6" fill="#1d2a26" stroke="#1d2a26" stroke-width=".8"/>
+<rect x="1229.0" y="1100.0" width="48" height="6" fill="#f6f3ec" stroke="#1d2a26" stroke-width=".8"/>
+<rect x="1277.0" y="1100.0" width="48" height="6" fill="#1d2a26" stroke="#1d2a26" stroke-width=".8"/>
+<text class="ct" x="1085.0" y="1120.0">0</text><text class="ct" x="1325.0" y="1120.0">5 m</text>
+<text class="sub" x="60" y="1156" style="font-size:11.5px">Bosquejo conceptual sin valor para licencia. Normas supuestas (ocupación 30 %, 1 piso, retiros 5/3 m) por confirmar con la licencia de parcelación. Planos de licencia y diseño estructural (NSR-10) los firma un profesional matriculado.</text>
+</svg>
