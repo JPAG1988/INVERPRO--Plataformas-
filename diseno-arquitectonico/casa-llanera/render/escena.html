@@ -176,6 +176,15 @@ if (cfg.orto){
   cam.lookAt(...cfg.tg);
 }
 renderer.render(scene, cam);
+if (q.get('anim')){
+  document.getElementById('tit').style.display='none';
+  window.cuadro = (t) => {           // t de 0 a 1: giro de suroccidente a suroriente y acercamiento
+    const a = (-140 + 100*t) * Math.PI/180, r = 24 - 6*t;
+    cam.position.set(cx + r*Math.cos(a), 3.2 + r*Math.sin(a), 6.5 - 3.5*t);
+    cam.lookAt(cx, 2.4, 1.6 + 0.3*t);
+    renderer.render(scene, cam);
+  };
+}
 
 // ------------------------------------------------------------------ etiquetas
 function aPantalla(p){
